@@ -8,11 +8,22 @@ class UserControlInitial extends AbstractState<String> {
     super.statuses,
     super.createUpdateRequest,
     super.id,
+    this.pendingIds = const {},
   });
+
+  /// Key used in [id] / [pendingIds] for room-wide actions (suspend all / resume all).
+  static const roomKey = '';
+
+  /// Identities (or [roomKey]) with a backend action still in flight.
+  final Set<String> pendingIds;
 
   ChangeTrackRequest get mRequest => request;
 
   UpdateParticipantRequest get updateRequest => createUpdateRequest;
+
+  bool isPending(String identity) => pendingIds.contains(identity);
+
+  bool get isRoomActionPending => pendingIds.contains(roomKey);
 
   factory UserControlInitial.initial() {
     return UserControlInitial(
@@ -24,14 +35,15 @@ class UserControlInitial extends AbstractState<String> {
 
   @override
   List<Object> get props => [
-        statuses,
-        result,
-        error,
-        if (request != null) request,
-        if (createUpdateRequest != null) createUpdateRequest,
-        if (id != null) id,
-        if (filterRequest != null) filterRequest!,
-      ];
+    statuses,
+    result,
+    error,
+    ?request,
+    ?createUpdateRequest,
+    ?id,
+    ?filterRequest,
+    pendingIds,
+  ];
 
   UserControlInitial copyWith({
     CubitStatuses? statuses,
@@ -40,6 +52,7 @@ class UserControlInitial extends AbstractState<String> {
     dynamic id,
     ChangeTrackRequest? request,
     UpdateParticipantRequest? updateRequest,
+    Set<String>? pendingIds,
   }) {
     return UserControlInitial(
       statuses: statuses ?? this.statuses,
@@ -48,6 +61,7 @@ class UserControlInitial extends AbstractState<String> {
       id: id ?? this.id,
       request: request ?? this.request,
       createUpdateRequest: updateRequest ?? createUpdateRequest,
+      pendingIds: pendingIds ?? this.pendingIds,
     );
   }
 }

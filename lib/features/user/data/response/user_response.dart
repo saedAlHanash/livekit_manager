@@ -16,7 +16,6 @@ class User {
       id: json["id"] ?? "",
     );
   }
-
 }
 
 class Users {
@@ -38,4 +37,3 @@ class Users {
     );
   }
 }
-

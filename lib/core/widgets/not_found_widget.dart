@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 
-import '../../generated/assets.dart';
+import 'package:livekit_manager/generated/assets.dart';
 
 class NotFoundWidget extends StatelessWidget {
   const NotFoundWidget({
@@ -35,7 +35,7 @@ class NotFoundWidget extends StatelessWidget {
             matchParent: true,
             textAlign: TextAlign.center,
           ),
-        )
+        ),
       ],
     );
   }

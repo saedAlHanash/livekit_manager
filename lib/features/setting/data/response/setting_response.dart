@@ -16,7 +16,6 @@ class Setting {
       id: json["id"] ?? "",
     );
   }
-
 }
 
 class Settings {
@@ -38,4 +37,3 @@ class Settings {
     );
   }
 }
-

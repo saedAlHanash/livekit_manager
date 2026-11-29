@@ -16,7 +16,6 @@ class Home {
       id: json["id"] ?? "",
     );
   }
-
 }
 
 class Homes {
@@ -38,4 +37,3 @@ class Homes {
     );
   }
 }
-

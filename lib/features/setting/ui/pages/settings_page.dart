@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/widgets/app_bar/app_bar_widget.dart';
-import '../../../../core/widgets/refresh_widget/refresh_widget.dart';
-import '../../bloc/settings_cubit/settings_cubit.dart';
-import '../widget/item_setting.dart';
+import 'package:livekit_manager/core/widgets/app_bar/app_bar_widget.dart';
+import 'package:livekit_manager/core/widgets/refresh_widget/refresh_widget.dart';
+import 'package:livekit_manager/features/setting/bloc/settings_cubit/settings_cubit.dart';
+import 'package:livekit_manager/features/setting/ui/widgets/item_setting.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});

@@ -4833,6 +4833,241 @@ class S {
       args: [],
     );
   }
+
+  /// `Write a message to the group`
+  String get writeMessageToGroup {
+    return Intl.message(
+      'Write a message to the group',
+      name: 'writeMessageToGroup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Message`
+  String get message {
+    return Intl.message('Message', name: 'message', desc: '', args: []);
+  }
+
+  /// `Join`
+  String get join {
+    return Intl.message('Join', name: 'join', desc: '', args: []);
+  }
+
+  /// `Rejoin`
+  String get rejoin {
+    return Intl.message('Rejoin', name: 'rejoin', desc: '', args: []);
+  }
+
+  /// `Connection lost, reconnecting…`
+  String get reconnecting {
+    return Intl.message(
+      'Connection lost, reconnecting…',
+      name: 'reconnecting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You left the session or the connection was lost`
+  String get sessionDisconnected {
+    return Intl.message(
+      'You left the session or the connection was lost',
+      name: 'sessionDisconnected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to disconnect?`
+  String get disconnectConfirmMessage {
+    return Intl.message(
+      'Are you sure you want to disconnect?',
+      name: 'disconnectConfirmMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Managers`
+  String get managers {
+    return Intl.message('Managers', name: 'managers', desc: '', args: []);
+  }
+
+  /// `No participants`
+  String get noParticipants {
+    return Intl.message(
+      'No participants',
+      name: 'noParticipants',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select a participant to show here`
+  String get selectParticipantToView {
+    return Intl.message(
+      'Select a participant to show here',
+      name: 'selectParticipantToView',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live session`
+  String get liveSession {
+    return Intl.message(
+      'Live session',
+      name: 'liveSession',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} participants`
+  String participantsCount(Object count) {
+    return Intl.message(
+      '$count participants',
+      name: 'participantsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Microphone on`
+  String get micOn {
+    return Intl.message('Microphone on', name: 'micOn', desc: '', args: []);
+  }
+
+  /// `Microphone off`
+  String get micOff {
+    return Intl.message('Microphone off', name: 'micOff', desc: '', args: []);
+  }
+
+  /// `Camera on`
+  String get cameraOn {
+    return Intl.message('Camera on', name: 'cameraOn', desc: '', args: []);
+  }
+
+  /// `Camera off`
+  String get cameraOff {
+    return Intl.message('Camera off', name: 'cameraOff', desc: '', args: []);
+  }
+
+  /// `Sharing screen`
+  String get sharingScreen {
+    return Intl.message(
+      'Sharing screen',
+      name: 'sharingScreen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Disconnect {name} from the session?`
+  String confirmKickMessage(Object name) {
+    return Intl.message(
+      'Disconnect $name from the session?',
+      name: 'confirmKickMessage',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Disconnect {name} and ban them from rejoining?`
+  String confirmBanMessage(Object name) {
+    return Intl.message(
+      'Disconnect $name and ban them from rejoining?',
+      name: 'confirmBanMessage',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Suspend all participants? They won't be able to speak or hear until resumed.`
+  String get confirmSuspendAllMessage {
+    return Intl.message(
+      'Suspend all participants? They won\'t be able to speak or hear until resumed.',
+      name: 'confirmSuspendAllMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Done`
+  String get actionDone {
+    return Intl.message('Done', name: 'actionDone', desc: '', args: []);
+  }
+
+  /// `Couldn't complete the action, try again`
+  String get actionFailed {
+    return Intl.message(
+      'Couldn\'t complete the action, try again',
+      name: 'actionFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Session management`
+  String get managerConsole {
+    return Intl.message(
+      'Session management',
+      name: 'managerConsole',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ready to join the session`
+  String get readyToJoin {
+    return Intl.message(
+      'Ready to join the session',
+      name: 'readyToJoin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connecting to the session…`
+  String get connectingNow {
+    return Intl.message(
+      'Connecting to the session…',
+      name: 'connectingNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't connect to the session. Try again, and if it keeps failing, reopen the session from the platform.`
+  String get connectFailed {
+    return Intl.message(
+      'Couldn\'t connect to the session. Try again, and if it keeps failing, reopen the session from the platform.',
+      name: 'connectFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The link has no session token, so you can't join. Open the session again from the platform.`
+  String get missingSessionToken {
+    return Intl.message(
+      'The link has no session token, so you can\'t join. Open the session again from the platform.',
+      name: 'missingSessionToken',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Server: {host}`
+  String serverLabel(Object host) {
+    return Intl.message(
+      'Server: $host',
+      name: 'serverLabel',
+      desc: '',
+      args: [host],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

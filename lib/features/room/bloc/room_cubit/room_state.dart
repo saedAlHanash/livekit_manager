@@ -34,7 +34,10 @@ class RoomInitial extends AbstractState<Room> {
   Participant? getParticipantById(String id) => participant.firstWhereOrNull((e) => e.identity == id);
 
   Participant? get selectedParticipant =>
-      participant.firstWhereOrNull((e) => e.identity == selectedUserId) ?? participant.firstOrNull;
+      participant.firstWhereOrNull((e) => e.identity == selectedUserId) ??
+      // Default to a remote participant so the manager doesn't see their own tile as "selected".
+      participant.firstWhereOrNull((e) => e is RemoteParticipant) ??
+      participant.firstOrNull;
 
   ConnectionState get connectionState => result.connectionState;
 
@@ -57,19 +60,19 @@ class RoomInitial extends AbstractState<Room> {
 
   @override
   List<Object> get props => [
-        statuses,
-        result,
-        error,
-        if (request != null) request,
-        if (id != null) id,
-        if (filterRequest != null) filterRequest!,
-        listener,
-        url,
-        token,
-        participant,
-        raiseHands,
-        selectedUserId,
-      ];
+    statuses,
+    result,
+    error,
+    if (request != null) request,
+    if (id != null) id,
+    if (filterRequest != null) filterRequest!,
+    listener,
+    url,
+    token,
+    participant,
+    raiseHands,
+    selectedUserId,
+  ];
 
   List<Participant> get speakers =>
       participant.where((e) => e.permissions.canPublish && !e.userType.isManager).toList();

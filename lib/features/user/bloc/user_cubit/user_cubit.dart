@@ -17,7 +17,7 @@ class UserCubit extends MCubit<UserInitial> {
   @override
   String get filter => state.filter;
 
-  Future<void> getData({bool newData = false,  String? userId}) async {
+  Future<void> getData({bool newData = false, String? userId}) async {
     emit(state.copyWith(request: userId));
 
     await getDataAbstract(
@@ -48,4 +48,3 @@ class UserCubit extends MCubit<UserInitial> {
     emit(state.copyWith(result: user));
   }
 }
- 

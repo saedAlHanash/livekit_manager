@@ -20,6 +20,14 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
+  static String m0(name) => "هل تريد قطع اتصال ${name} وحظره من الدخول مجدداً؟";
+
+  static String m1(name) => "هل تريد قطع اتصال ${name} من الجلسة؟";
+
+  static String m2(count) => "${count} مشارك";
+
+  static String m3(host) => "الخادم: ${host}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "about": MessageLookupByLibrary.simpleMessage("من نحن"),
@@ -37,6 +45,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "accountStatement": MessageLookupByLibrary.simpleMessage("كشف حساب"),
     "accumulativeGpa": MessageLookupByLibrary.simpleMessage(
       "المعدل التراكمي الكلي",
+    ),
+    "actionDone": MessageLookupByLibrary.simpleMessage("تم"),
+    "actionFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذّر تنفيذ الإجراء، حاول مجدداً",
     ),
     "activeParing": MessageLookupByLibrary.simpleMessage("التطابق النشط:"),
     "add": MessageLookupByLibrary.simpleMessage("إضافة"),
@@ -139,6 +151,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "buildnumber": MessageLookupByLibrary.simpleMessage("رقم البناء"),
     "bullish": MessageLookupByLibrary.simpleMessage("صاعد"),
     "calendar": MessageLookupByLibrary.simpleMessage("التقويم"),
+    "cameraOff": MessageLookupByLibrary.simpleMessage("الكاميرا مغلقة"),
+    "cameraOn": MessageLookupByLibrary.simpleMessage("الكاميرا مفتوحة"),
     "can": MessageLookupByLibrary.simpleMessage("يمكن"),
     "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "canceled": MessageLookupByLibrary.simpleMessage("ملغي"),
@@ -186,7 +200,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "completed": MessageLookupByLibrary.simpleMessage("منتهي"),
     "confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
     "confirmAddress": MessageLookupByLibrary.simpleMessage("تأكيد العنوان"),
+    "confirmBanMessage": m0,
     "confirmCode": MessageLookupByLibrary.simpleMessage("أدخل رمز التأكيد"),
+    "confirmKickMessage": m1,
     "confirmMethod": MessageLookupByLibrary.simpleMessage(
       "يرجى اختيار كيفية إرسال رمز التحقق",
     ),
@@ -197,11 +213,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "تأكيد كلمة المرور",
     ),
     "confirmPayment": MessageLookupByLibrary.simpleMessage("تم الشراء بنجاح"),
+    "confirmSuspendAllMessage": MessageLookupByLibrary.simpleMessage(
+      "هل تريد تعليق جميع المشاركين؟ لن يتمكنوا من التحدث أو الاستماع حتى يتم الاستئناف.",
+    ),
     "confirmYourPhone": MessageLookupByLibrary.simpleMessage(
       "اكد على رقم هاتفك او جوالك",
     ),
     "confirm_address": MessageLookupByLibrary.simpleMessage("تأكيد العنوان"),
     "confirmation": MessageLookupByLibrary.simpleMessage("تأكيد"),
+    "connectFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذّر الاتصال بالجلسة. حاول مجدداً، وإذا تكرر الخطأ افتح الجلسة من المنصة مرة أخرى.",
+    ),
+    "connectingNow": MessageLookupByLibrary.simpleMessage(
+      "جاري الاتصال بالجلسة…",
+    ),
     "connection": MessageLookupByLibrary.simpleMessage("الاتصال"),
     "connectionTimeOut": MessageLookupByLibrary.simpleMessage(
       "انتهت مهلة الاتصال",
@@ -275,6 +300,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "dinar": MessageLookupByLibrary.simpleMessage("دينار"),
     "direct": MessageLookupByLibrary.simpleMessage("مباشر"),
     "disconnect": MessageLookupByLibrary.simpleMessage("قطع الاتصال"),
+    "disconnectConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "هل أنت متأكد من قطع الاتصال؟",
+    ),
     "dismiss": MessageLookupByLibrary.simpleMessage("تجاهل"),
     "doNotHaveAnAccount": MessageLookupByLibrary.simpleMessage(
       "لا تمتلك حساب؟",
@@ -405,7 +433,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "gracePeriod": MessageLookupByLibrary.simpleMessage("فترة السماح"),
     "grandfather": MessageLookupByLibrary.simpleMessage("الجد"),
     "group": MessageLookupByLibrary.simpleMessage("مجموعة"),
-    "groupMessage": MessageLookupByLibrary.simpleMessage("Group message"),
+    "groupMessage": MessageLookupByLibrary.simpleMessage("رسالة جماعية"),
     "haveBeenCreated": MessageLookupByLibrary.simpleMessage("تم إنشاء حسابك"),
     "helloThereCreateNewAccount": MessageLookupByLibrary.simpleMessage(
       "مرحبًا، أنشئ حسابًا جديدًا",
@@ -448,6 +476,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "isSuccess": MessageLookupByLibrary.simpleMessage("نجاح!"),
     "is_required": MessageLookupByLibrary.simpleMessage("مطلوب"),
     "january": MessageLookupByLibrary.simpleMessage("كانون الثاني"),
+    "join": MessageLookupByLibrary.simpleMessage("انضمام"),
     "joiningDate": MessageLookupByLibrary.simpleMessage("تاريخ الانضمام"),
     "july": MessageLookupByLibrary.simpleMessage("تموز"),
     "june": MessageLookupByLibrary.simpleMessage("حزيران"),
@@ -467,6 +496,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "light": MessageLookupByLibrary.simpleMessage("فاتح"),
     "links": MessageLookupByLibrary.simpleMessage("روابط"),
     "liquidity": MessageLookupByLibrary.simpleMessage("السيولة"),
+    "liveSession": MessageLookupByLibrary.simpleMessage("جلسة مباشرة"),
     "loan": MessageLookupByLibrary.simpleMessage("قرض"),
     "loanOfferDetails": MessageLookupByLibrary.simpleMessage(
       "تفاصيل عرض القرض",
@@ -502,6 +532,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "إدارة وتحديث نتائج امتحانات الطلاب وتقارير الأداء.",
         ),
+    "managerConsole": MessageLookupByLibrary.simpleMessage("إدارة الجلسة"),
+    "managers": MessageLookupByLibrary.simpleMessage("المشرفون"),
     "manual": MessageLookupByLibrary.simpleMessage("يدوي"),
     "map": MessageLookupByLibrary.simpleMessage("خريطة"),
     "march": MessageLookupByLibrary.simpleMessage("آذار"),
@@ -518,10 +550,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "may": MessageLookupByLibrary.simpleMessage("أيار"),
     "mediumTerm": MessageLookupByLibrary.simpleMessage("متوسط الأجل"),
     "memberDetail": MessageLookupByLibrary.simpleMessage("تفاصيل العضو"),
+    "message": MessageLookupByLibrary.simpleMessage("الرسالة"),
+    "micOff": MessageLookupByLibrary.simpleMessage("المايك مغلق"),
+    "micOn": MessageLookupByLibrary.simpleMessage("المايك مفتوح"),
     "mid": MessageLookupByLibrary.simpleMessage("نصفي"),
     "min": MessageLookupByLibrary.simpleMessage("دقيقة"),
     "minute": MessageLookupByLibrary.simpleMessage("دقيقة"),
     "minutes": MessageLookupByLibrary.simpleMessage("دقائق"),
+    "missingSessionToken": MessageLookupByLibrary.simpleMessage(
+      "الرابط لا يحتوي على رمز الجلسة، لذلك لا يمكن الانضمام. افتح الجلسة من المنصة مرة أخرى.",
+    ),
     "monitorExamPage": MessageLookupByLibrary.simpleMessage(
       "مراقبة صفحة الامتحان",
     ),
@@ -582,6 +620,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noMarksFoundForThisSemester": MessageLookupByLibrary.simpleMessage(
       "لم يتم العثور على علامات لهذا الفصل الدراسي",
     ),
+    "noParticipants": MessageLookupByLibrary.simpleMessage("لا يوجد مشاركون"),
     "notAnswer": MessageLookupByLibrary.simpleMessage("لم تُجب"),
     "notSure": MessageLookupByLibrary.simpleMessage("غير متأكد"),
     "notYet": MessageLookupByLibrary.simpleMessage("ليس بعد"),
@@ -608,6 +647,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "paired": MessageLookupByLibrary.simpleMessage("تم التطابق"),
     "pairings": MessageLookupByLibrary.simpleMessage("التطابقات"),
     "paringManage": MessageLookupByLibrary.simpleMessage("إدارة التطابقات"),
+    "participantsCount": m2,
     "passedCreditHour": MessageLookupByLibrary.simpleMessage("الساعات المنجزة"),
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "passwordEmpty": MessageLookupByLibrary.simpleMessage(
@@ -665,9 +705,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "reRecord": MessageLookupByLibrary.simpleMessage("إعادة التسجيل"),
     "ready": MessageLookupByLibrary.simpleMessage("جاهز"),
     "readyToDeliver": MessageLookupByLibrary.simpleMessage("جاهز للتسليم"),
+    "readyToJoin": MessageLookupByLibrary.simpleMessage(
+      "جاهز للانضمام إلى الجلسة",
+    ),
     "receiverPhone": MessageLookupByLibrary.simpleMessage("هاتف المستلم"),
     "recentSwaps": MessageLookupByLibrary.simpleMessage("المبادلات الأخيرة"),
     "recommendation": MessageLookupByLibrary.simpleMessage("توصية"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "انقطع الاتصال، جاري إعادة الاتصال…",
+    ),
     "record": MessageLookupByLibrary.simpleMessage("تسجيل"),
     "recordAcademicFollowup": MessageLookupByLibrary.simpleMessage(
       "تسجيل المتابعة الأكاديمية",
@@ -687,6 +733,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "registrationNumber": MessageLookupByLibrary.simpleMessage("رقم التسجيل"),
     "registrationType": MessageLookupByLibrary.simpleMessage("نوع التسجيل"),
     "rejected": MessageLookupByLibrary.simpleMessage("مرفوضة"),
+    "rejoin": MessageLookupByLibrary.simpleMessage("إعادة الانضمام"),
     "related_products": MessageLookupByLibrary.simpleMessage("منتجات ذات صلة"),
     "remaining": MessageLookupByLibrary.simpleMessage("متبقي:"),
     "remarkType": MessageLookupByLibrary.simpleMessage("نوع الملاحظة"),
@@ -742,6 +789,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectAssessment": MessageLookupByLibrary.simpleMessage("اختر التقييم"),
     "selectFromMap": MessageLookupByLibrary.simpleMessage("من الخريطة"),
     "selectGovernor": MessageLookupByLibrary.simpleMessage("اختر المحافظة"),
+    "selectParticipantToView": MessageLookupByLibrary.simpleMessage(
+      "اختر مشاركاً لعرضه هنا",
+    ),
     "selectSemester": MessageLookupByLibrary.simpleMessage(
       "اختر الفصل الدراسي",
     ),
@@ -755,16 +805,21 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "sentimentAnalyses": MessageLookupByLibrary.simpleMessage("تحليلات معنوية"),
     "september": MessageLookupByLibrary.simpleMessage("أيلول"),
+    "serverLabel": m3,
     "serverSideError": MessageLookupByLibrary.simpleMessage(
       "خطأ من جهة الخادم",
     ),
     "session": MessageLookupByLibrary.simpleMessage("جلسة"),
+    "sessionDisconnected": MessageLookupByLibrary.simpleMessage(
+      "خرجت من الجلسة أو انقطع الاتصال",
+    ),
     "setReview": MessageLookupByLibrary.simpleMessage(
       "يرجى إضافة تقييم لهذا المنتج",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "sgnIn": MessageLookupByLibrary.simpleMessage("تسجيل الدخول."),
     "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
+    "sharingScreen": MessageLookupByLibrary.simpleMessage("يشارك الشاشة"),
     "shipment": MessageLookupByLibrary.simpleMessage("شحنة"),
     "shipmentTracking": MessageLookupByLibrary.simpleMessage("تتبع شحنة"),
     "shipments": MessageLookupByLibrary.simpleMessage("شحنات"),
@@ -937,6 +992,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "الانسحاب من المقرر",
     ),
     "withdrawal": MessageLookupByLibrary.simpleMessage("الانسحاب"),
+    "writeMessageToGroup": MessageLookupByLibrary.simpleMessage(
+      "اكتب رسالة للمجموعة",
+    ),
     "wrongEmail": MessageLookupByLibrary.simpleMessage(
       "خطأ في البريد الإلكتروني",
     ),

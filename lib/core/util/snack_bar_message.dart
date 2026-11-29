@@ -11,11 +11,11 @@ import 'package:top_snackbar_flutter/custom_snack_bar.dart';
 import 'package:top_snackbar_flutter/safe_area_values.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
-import '../../generated/l10n.dart';
-import '../app/app_widget.dart';
-import '../strings/app_color_manager.dart';
-import '../widgets/my_button.dart';
-import '../widgets/snake_bar_widget.dart';
+import 'package:livekit_manager/generated/l10n.dart';
+import 'package:livekit_manager/core/app/app_widget.dart';
+import 'package:livekit_manager/core/strings/app_color_manager.dart';
+import 'package:livekit_manager/core/widgets/my_button.dart';
+import 'package:livekit_manager/core/widgets/snake_bar_widget.dart';
 
 class NoteMessage {
   static void showTopMessage({required String message, required BuildContext context}) {

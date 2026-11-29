@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:livekit_manager/features/room/bloc/room_cubit/room_cubit.dart';
 
-import '../../../../core/app/app_widget.dart';
+import 'package:livekit_manager/core/app/app_widget.dart';
 
 class ChangeTrackRequest {
   ChangeTrackRequest({
@@ -20,9 +20,9 @@ class ChangeTrackRequest {
   }
 
   Map<String, dynamic> toJson() => {
-        "room": ctx?.read<RoomCubit>().state.result.name ?? '',
-        "identity": identity,
-        "track_sid": trackSid,
-        "muted": true,
-      };
+    "room": ctx?.read<RoomCubit>().state.result.name ?? '',
+    "identity": identity,
+    "track_sid": trackSid,
+    "muted": true,
+  };
 }

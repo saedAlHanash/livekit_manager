@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/widgets/app_bar/app_bar_widget.dart';
-import '../../../../core/widgets/refresh_widget/refresh_widget.dart';
-import '../../bloc/setting_cubit/setting_cubit.dart';
+import 'package:livekit_manager/core/widgets/app_bar/app_bar_widget.dart';
+import 'package:livekit_manager/core/widgets/refresh_widget/refresh_widget.dart';
+import 'package:livekit_manager/features/setting/bloc/setting_cubit/setting_cubit.dart';
 
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});

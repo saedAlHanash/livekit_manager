@@ -6,17 +6,16 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 
-import '../../features/room/bloc/room_cubit/room_cubit.dart';
-import '../../features/room/bloc/user_control_cubit/user_control_cubit.dart';
-import '../../generated/assets.dart';
-import '../../generated/l10n.dart';
-import '../../router/go_router.dart';
-import '../api_manager/api_service.dart';
-import '../api_manager/api_url.dart';
-import '../app_theme.dart';
-import '../injection/injection_container.dart';
-import '../util/shared_preferences.dart';
-import 'app_provider.dart';
+import 'package:livekit_manager/features/room/bloc/room_cubit/room_cubit.dart';
+import 'package:livekit_manager/features/room/bloc/user_control_cubit/user_control_cubit.dart';
+import 'package:livekit_manager/generated/assets.dart';
+import 'package:livekit_manager/generated/l10n.dart';
+import 'package:livekit_manager/router/go_router.dart';
+import 'package:livekit_manager/core/api_manager/api_url.dart';
+import 'package:livekit_manager/core/app_theme.dart';
+import 'package:livekit_manager/core/injection/injection_container.dart';
+import 'package:livekit_manager/core/util/shared_preferences.dart';
+import 'package:livekit_manager/core/app/app_provider.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -73,7 +72,7 @@ class MyAppState extends State<MyApp> {
     setState(() {});
   }
 
-//changeThem
+  //changeThem
   Future<void> changeThem(ThemeMode mode) async {
     await AppSharedPreference.setThemeMode(mode);
     setState(() {});

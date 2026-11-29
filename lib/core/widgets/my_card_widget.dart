@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../util/my_style.dart';
+import 'package:livekit_manager/core/util/my_style.dart';
 
 class MyCardWidget extends StatelessWidget {
   const MyCardWidget({

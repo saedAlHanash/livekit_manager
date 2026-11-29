@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import '../../../../core/strings/enum_manager.dart';
+import 'package:livekit_manager/core/strings/enum_manager.dart';
 
 class SettingMessage {
   SettingMessage({
@@ -38,12 +38,12 @@ class SettingMessage {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id.isNotEmpty ? id : DateTime.now().millisecondsSinceEpoch.toString(),
-        'metadata': metadata,
-        'identity': toIdentity,
-        'action': action.index,
-        'toUserType': toUserType.index,
-      };
+    'id': id.isNotEmpty ? id : DateTime.now().millisecondsSinceEpoch.toString(),
+    'metadata': metadata,
+    'identity': toIdentity,
+    'action': action.index,
+    'toUserType': toUserType.index,
+  };
 
   Uint8List get toBytes {
     final jsonString = jsonEncode(toJson());

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:livekit_client/livekit_client.dart';
 
-import '../../generated/l10n.dart';
+import 'package:livekit_manager/generated/l10n.dart';
 
 enum ApiType { get, post, put, patch, delete }
 
@@ -50,7 +50,10 @@ enum MediaType {
   bool get isScreen => this == MediaType.screen;
 
   IconData get icon {
-    return switch (this) { MediaType.media => Icons.videocam, MediaType.screen => Icons.monitor };
+    return switch (this) {
+      MediaType.media => Icons.videocam,
+      MediaType.screen => Icons.monitor,
+    };
   }
 
   TrackSource get videoSourceType {
@@ -104,23 +107,23 @@ enum PermissionType {
   Map<String, dynamic> revokePermissions(Participant participant) {
     final Map<String, dynamic> map = switch (this) {
       PermissionType.speak => {
-          "canSubscribe": participant.permissions.canSubscribe,
-          "canPublish": false,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": participant.permissions.canSubscribe,
+        "canPublish": false,
+        //----------
+        "canPublishData": true,
+      },
       PermissionType.listen => {
-          "canSubscribe": false,
-          "canPublish": participant.permissions.canPublish,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": false,
+        "canPublish": participant.permissions.canPublish,
+        //----------
+        "canPublishData": true,
+      },
       PermissionType.both => {
-          "canSubscribe": false,
-          "canPublish": false,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": false,
+        "canPublish": false,
+        //----------
+        "canPublishData": true,
+      },
     };
     return map..addAll({'identity': participant.identity});
   }
@@ -128,23 +131,23 @@ enum PermissionType {
   Map<String, dynamic> grantPermissions(Participant participant) {
     final Map<String, dynamic> map = switch (this) {
       PermissionType.speak => {
-          "canSubscribe": participant.permissions.canSubscribe,
-          "canPublish": true,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": participant.permissions.canSubscribe,
+        "canPublish": true,
+        //----------
+        "canPublishData": true,
+      },
       PermissionType.listen => {
-          "canSubscribe": true,
-          "canPublish": participant.permissions.canPublish,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": true,
+        "canPublish": participant.permissions.canPublish,
+        //----------
+        "canPublishData": true,
+      },
       PermissionType.both => {
-          "canSubscribe": true,
-          "canPublish": true,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": true,
+        "canPublish": true,
+        //----------
+        "canPublishData": true,
+      },
     };
     return map..addAll({'identity': participant.identity});
   }

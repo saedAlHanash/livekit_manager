@@ -8,7 +8,7 @@ import 'package:livekit_manager/features/setting/data/request/create_setting_req
 import 'package:livekit_manager/features/setting/data/response/setting_response.dart';
 import 'package:m_cubit/m_cubit.dart';
 
-import '../../../../core/error/error_manager.dart';
+import 'package:livekit_manager/core/error/error_manager.dart';
 
 part 'settings_state.dart';
 
@@ -24,12 +24,12 @@ class SettingsCubit extends MCubit<SettingsInitial> {
   //region getData
 
   void getDataFromCache() => getFromCache(
-        fromJson: Setting.fromJson,
-        state: state,
-        onSuccess: (data) {
-          emit(state.copyWith(result: data));
-        },
-      );
+    fromJson: Setting.fromJson,
+    state: state,
+    onSuccess: (data) {
+      emit(state.copyWith(result: data));
+    },
+  );
 
   Future<void> getData({bool newData = false}) async {
     await getDataAbstract(

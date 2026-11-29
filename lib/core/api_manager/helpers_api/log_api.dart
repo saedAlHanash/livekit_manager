@@ -24,8 +24,8 @@ import 'package:http/http.dart';
 import 'package:livekit_manager/core/extensions/extensions.dart';
 import 'package:logger/logger.dart';
 
-import '../../strings/enum_manager.dart';
-import '../api_service.dart';
+import 'package:livekit_manager/core/strings/enum_manager.dart';
+import 'package:livekit_manager/core/api_manager/api_service.dart';
 
 void saedsaed() {
   var loggerObjectApi = Logger(

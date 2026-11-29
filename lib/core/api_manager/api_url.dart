@@ -3,7 +3,7 @@ class GetUrl {
   static const room = 'Room/Get';
   static const user = 'user/Get';
   static const home = 'home/Get';
-//
+  //
 }
 
 class PostUrl {
@@ -38,6 +38,8 @@ class PostUrl {
 
   static const kick = 'Index/Kick';
 
+  static const updateParticipant = 'Index/UpdateParticipant';
+
   static const sendMessage = 'Index/SendData';
 }
 
@@ -46,7 +48,7 @@ class PutUrl {
   static const updateRoom = 'Room/Update';
   static const updateUser = 'user/Update';
   static const updateHome = 'home/Update';
-//
+  //
 }
 
 class DeleteUrl {
@@ -54,7 +56,7 @@ class DeleteUrl {
   static const deleteRoom = 'Room/Delete';
   static const deleteUser = 'user/Delete';
   static const deleteHome = 'home/Delete';
-//
+  //
 }
 
 class PatchUrl {

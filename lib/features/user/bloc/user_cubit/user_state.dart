@@ -13,20 +13,19 @@ class UserInitial extends AbstractState<User> {
     return UserInitial(
       result: User.fromJson({}),
       request: '',
-      
     );
   }
 
   @override
   List<Object> get props => [
-        statuses,
-        result,
-        error,
-        if (request != null) request,
-        if (id != null) id,
-        if (filterRequest != null) filterRequest!,
-      ];
-      
+    statuses,
+    result,
+    error,
+    if (request != null) request,
+    if (id != null) id,
+    if (filterRequest != null) filterRequest!,
+  ];
+
   UserInitial copyWith({
     CubitStatuses? statuses,
     User? result,
@@ -43,5 +42,3 @@ class UserInitial extends AbstractState<User> {
     );
   }
 }
-
-   

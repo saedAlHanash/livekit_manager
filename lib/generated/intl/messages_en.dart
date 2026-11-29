@@ -20,6 +20,14 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m0(name) => "Disconnect ${name} and ban them from rejoining?";
+
+  static String m1(name) => "Disconnect ${name} from the session?";
+
+  static String m2(count) => "${count} participants";
+
+  static String m3(host) => "Server: ${host}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "about": MessageLookupByLibrary.simpleMessage("About"),
@@ -38,6 +46,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Account statement",
     ),
     "accumulativeGpa": MessageLookupByLibrary.simpleMessage("Accumulative GPA"),
+    "actionDone": MessageLookupByLibrary.simpleMessage("Done"),
+    "actionFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t complete the action, try again",
+    ),
     "activeParing": MessageLookupByLibrary.simpleMessage("Active paring:"),
     "add": MessageLookupByLibrary.simpleMessage("Add"),
     "addEducationalFollowup": MessageLookupByLibrary.simpleMessage(
@@ -135,6 +147,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "buildnumber": MessageLookupByLibrary.simpleMessage("buildNumber"),
     "bullish": MessageLookupByLibrary.simpleMessage("Bullish"),
     "calendar": MessageLookupByLibrary.simpleMessage("calendar"),
+    "cameraOff": MessageLookupByLibrary.simpleMessage("Camera off"),
+    "cameraOn": MessageLookupByLibrary.simpleMessage("Camera on"),
     "can": MessageLookupByLibrary.simpleMessage("Can"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "canceled": MessageLookupByLibrary.simpleMessage("Canceled"),
@@ -180,9 +194,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "completed": MessageLookupByLibrary.simpleMessage("Completed"),
     "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
     "confirmAddress": MessageLookupByLibrary.simpleMessage("Confirm Address"),
+    "confirmBanMessage": m0,
     "confirmCode": MessageLookupByLibrary.simpleMessage(
       "Enter Confirmation Code",
     ),
+    "confirmKickMessage": m1,
     "confirmMethod": MessageLookupByLibrary.simpleMessage(
       "Please Choose How You Would Like To Send The Verification Code",
     ),
@@ -191,11 +207,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "confirmPassword": MessageLookupByLibrary.simpleMessage("confirm password"),
     "confirmPayment": MessageLookupByLibrary.simpleMessage("Done Payment"),
+    "confirmSuspendAllMessage": MessageLookupByLibrary.simpleMessage(
+      "Suspend all participants? They won\'t be able to speak or hear until resumed.",
+    ),
     "confirmYourPhone": MessageLookupByLibrary.simpleMessage(
       "Confirm Your Phone",
     ),
     "confirm_address": MessageLookupByLibrary.simpleMessage("Confirm Address"),
     "confirmation": MessageLookupByLibrary.simpleMessage("Confirmation"),
+    "connectFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t connect to the session. Try again, and if it keeps failing, reopen the session from the platform.",
+    ),
+    "connectingNow": MessageLookupByLibrary.simpleMessage(
+      "Connecting to the session…",
+    ),
     "connection": MessageLookupByLibrary.simpleMessage("Connection"),
     "connectionTimeOut": MessageLookupByLibrary.simpleMessage(
       "connection Time Out",
@@ -273,6 +298,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "disconnect": MessageLookupByLibrary.simpleMessage("Disconnect"),
     "disconnectAndBan": MessageLookupByLibrary.simpleMessage(
       "Disconnect and Ban",
+    ),
+    "disconnectConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to disconnect?",
     ),
     "dismiss": MessageLookupByLibrary.simpleMessage("Dismiss"),
     "doNotHaveAnAccount": MessageLookupByLibrary.simpleMessage(
@@ -461,6 +489,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "isSuccess": MessageLookupByLibrary.simpleMessage("Success!"),
     "is_required": MessageLookupByLibrary.simpleMessage("Required"),
     "january": MessageLookupByLibrary.simpleMessage("january"),
+    "join": MessageLookupByLibrary.simpleMessage("Join"),
     "joiningDate": MessageLookupByLibrary.simpleMessage("Joining Date"),
     "july": MessageLookupByLibrary.simpleMessage("july"),
     "june": MessageLookupByLibrary.simpleMessage("june"),
@@ -480,6 +509,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "light": MessageLookupByLibrary.simpleMessage("Light"),
     "links": MessageLookupByLibrary.simpleMessage("Links"),
     "liquidity": MessageLookupByLibrary.simpleMessage("liquidity"),
+    "liveSession": MessageLookupByLibrary.simpleMessage("Live session"),
     "loan": MessageLookupByLibrary.simpleMessage("loan"),
     "loanOfferDetails": MessageLookupByLibrary.simpleMessage(
       "Loan Offer Details",
@@ -515,6 +545,10 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Manage and update students’ exam results and performance reports.",
         ),
+    "managerConsole": MessageLookupByLibrary.simpleMessage(
+      "Session management",
+    ),
+    "managers": MessageLookupByLibrary.simpleMessage("Managers"),
     "manual": MessageLookupByLibrary.simpleMessage("Manual"),
     "map": MessageLookupByLibrary.simpleMessage("Map"),
     "march": MessageLookupByLibrary.simpleMessage("march"),
@@ -531,10 +565,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "may": MessageLookupByLibrary.simpleMessage("may"),
     "mediumTerm": MessageLookupByLibrary.simpleMessage("Medium term"),
     "memberDetail": MessageLookupByLibrary.simpleMessage("Member detail"),
+    "message": MessageLookupByLibrary.simpleMessage("Message"),
+    "micOff": MessageLookupByLibrary.simpleMessage("Microphone off"),
+    "micOn": MessageLookupByLibrary.simpleMessage("Microphone on"),
     "mid": MessageLookupByLibrary.simpleMessage("Mid"),
     "min": MessageLookupByLibrary.simpleMessage("Min"),
     "minute": MessageLookupByLibrary.simpleMessage("minute"),
     "minutes": MessageLookupByLibrary.simpleMessage("Minutes"),
+    "missingSessionToken": MessageLookupByLibrary.simpleMessage(
+      "The link has no session token, so you can\'t join. Open the session again from the platform.",
+    ),
     "monitorExamPage": MessageLookupByLibrary.simpleMessage(
       "Monitor Exam Page",
     ),
@@ -590,6 +630,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noMarksFoundForThisSemester": MessageLookupByLibrary.simpleMessage(
       "No marks found for this semester",
     ),
+    "noParticipants": MessageLookupByLibrary.simpleMessage("No participants"),
     "notAnswer": MessageLookupByLibrary.simpleMessage("Not Answer"),
     "notSure": MessageLookupByLibrary.simpleMessage("Not Sure"),
     "notYet": MessageLookupByLibrary.simpleMessage("Not Yet"),
@@ -616,6 +657,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "paired": MessageLookupByLibrary.simpleMessage("Paired"),
     "pairings": MessageLookupByLibrary.simpleMessage("Pairings"),
     "paringManage": MessageLookupByLibrary.simpleMessage("Paring Manage"),
+    "participantsCount": m2,
     "passedCreditHour": MessageLookupByLibrary.simpleMessage(
       "Passed credit hour",
     ),
@@ -677,9 +719,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "reRecord": MessageLookupByLibrary.simpleMessage("Re record"),
     "ready": MessageLookupByLibrary.simpleMessage("Ready"),
     "readyToDeliver": MessageLookupByLibrary.simpleMessage("Ready To Deliver"),
+    "readyToJoin": MessageLookupByLibrary.simpleMessage(
+      "Ready to join the session",
+    ),
     "receiverPhone": MessageLookupByLibrary.simpleMessage("receiverPhone"),
     "recentSwaps": MessageLookupByLibrary.simpleMessage("Recent Swaps"),
     "recommendation": MessageLookupByLibrary.simpleMessage("Recommendation"),
+    "reconnecting": MessageLookupByLibrary.simpleMessage(
+      "Connection lost, reconnecting…",
+    ),
     "record": MessageLookupByLibrary.simpleMessage("Record"),
     "recordAcademicFollowup": MessageLookupByLibrary.simpleMessage(
       "Record Academic Follow-up",
@@ -707,6 +755,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Registration Type",
     ),
     "rejected": MessageLookupByLibrary.simpleMessage("rejected"),
+    "rejoin": MessageLookupByLibrary.simpleMessage("Rejoin"),
     "related_products": MessageLookupByLibrary.simpleMessage(
       "Related Products",
     ),
@@ -769,6 +818,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "selectFromMap": MessageLookupByLibrary.simpleMessage("From Map"),
     "selectGovernor": MessageLookupByLibrary.simpleMessage("Select Governor"),
+    "selectParticipantToView": MessageLookupByLibrary.simpleMessage(
+      "Select a participant to show here",
+    ),
     "selectSemester": MessageLookupByLibrary.simpleMessage("Select Semester"),
     "selectTheKolYouWantToView": MessageLookupByLibrary.simpleMessage(
       "Select the kol you want to view",
@@ -782,16 +834,21 @@ class MessageLookup extends MessageLookupByLibrary {
       "Sentiment Analyses",
     ),
     "september": MessageLookupByLibrary.simpleMessage("september"),
+    "serverLabel": m3,
     "serverSideError": MessageLookupByLibrary.simpleMessage(
       "Server side error ",
     ),
     "session": MessageLookupByLibrary.simpleMessage("Session"),
+    "sessionDisconnected": MessageLookupByLibrary.simpleMessage(
+      "You left the session or the connection was lost",
+    ),
     "setReview": MessageLookupByLibrary.simpleMessage(
       "Please Send Your Rating For The Product",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "sgnIn": MessageLookupByLibrary.simpleMessage("Sign In."),
     "share": MessageLookupByLibrary.simpleMessage("Share"),
+    "sharingScreen": MessageLookupByLibrary.simpleMessage("Sharing screen"),
     "shipment": MessageLookupByLibrary.simpleMessage("Shipment"),
     "shipmentTracking": MessageLookupByLibrary.simpleMessage(
       "Shipment Tracking",
@@ -976,6 +1033,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Withdraw from course",
     ),
     "withdrawal": MessageLookupByLibrary.simpleMessage("Withdrawal"),
+    "writeMessageToGroup": MessageLookupByLibrary.simpleMessage(
+      "Write a message to the group",
+    ),
     "wrongEmail": MessageLookupByLibrary.simpleMessage("Invalid email"),
     "wrongPhone": MessageLookupByLibrary.simpleMessage("Invalid phone number"),
     "year": MessageLookupByLibrary.simpleMessage("year"),

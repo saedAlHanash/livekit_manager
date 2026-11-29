@@ -18,8 +18,8 @@ class MessageRequest {
   }
 
   Map<String, dynamic> toJson() => {
-        "roomName": roomName,
-        "identities": identities.map((x) => x).toList(),
-        "data": data,
-      };
+    "roomName": roomName,
+    "identities": identities.map((x) => x).toList(),
+    "data": data,
+  };
 }

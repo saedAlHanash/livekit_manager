@@ -1,4 +1,4 @@
-import '../response/user_response.dart';
+import 'package:livekit_manager/features/user/data/response/user_response.dart';
 
 class CreateUserRequest {
   CreateUserRequest({
@@ -20,7 +20,6 @@ class CreateUserRequest {
   }
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-      };
+    "id": id,
+  };
 }
-

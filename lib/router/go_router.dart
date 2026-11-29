@@ -6,23 +6,23 @@ import 'package:go_router/go_router.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:livekit_manager/core/util/shared_preferences.dart';
 
-import '../core/api_manager/api_url.dart';
-import '../core/app/app_widget.dart';
-import '../core/injection/injection_container.dart';
-import '../features/home/bloc/home_cubit/home_cubit.dart';
-import '../features/home/bloc/homes_cubit/homes_cubit.dart';
-import '../features/home/ui/pages/home_page.dart';
-import '../features/home/ui/pages/homes_page.dart';
-import '../features/room/bloc/room_cubit/room_cubit.dart';
-import '../features/setting/bloc/setting_cubit/setting_cubit.dart';
-import '../features/setting/bloc/settings_cubit/settings_cubit.dart';
-import '../features/setting/ui/pages/setting_page.dart';
-import '../features/setting/ui/pages/settings_page.dart';
-import '../features/splash/ui/spalsh_page.dart';
-import '../features/user/bloc/user_cubit/user_cubit.dart';
-import '../features/user/bloc/users_cubit/users_cubit.dart';
-import '../features/user/ui/pages/user_page.dart';
-import '../features/user/ui/pages/users_page.dart';
+import 'package:livekit_manager/core/api_manager/api_url.dart';
+import 'package:livekit_manager/core/app/app_widget.dart';
+import 'package:livekit_manager/core/injection/injection_container.dart';
+import 'package:livekit_manager/features/home/bloc/home_cubit/home_cubit.dart';
+import 'package:livekit_manager/features/home/bloc/homes_cubit/homes_cubit.dart';
+import 'package:livekit_manager/features/home/ui/pages/home_page.dart';
+import 'package:livekit_manager/features/home/ui/pages/homes_page.dart';
+import 'package:livekit_manager/features/room/bloc/room_cubit/room_cubit.dart';
+import 'package:livekit_manager/features/setting/bloc/setting_cubit/setting_cubit.dart';
+import 'package:livekit_manager/features/setting/bloc/settings_cubit/settings_cubit.dart';
+import 'package:livekit_manager/features/setting/ui/pages/setting_page.dart';
+import 'package:livekit_manager/features/setting/ui/pages/settings_page.dart';
+import 'package:livekit_manager/features/splash/ui/spalsh_page.dart';
+import 'package:livekit_manager/features/user/bloc/user_cubit/user_cubit.dart';
+import 'package:livekit_manager/features/user/bloc/users_cubit/users_cubit.dart';
+import 'package:livekit_manager/features/user/ui/pages/user_page.dart';
+import 'package:livekit_manager/features/user/ui/pages/users_page.dart';
 
 final goRouter = GoRouter(
   navigatorKey: sl<GlobalKey<NavigatorState>>(),

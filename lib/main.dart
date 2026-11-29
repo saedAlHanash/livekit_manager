@@ -8,9 +8,9 @@ import 'package:livekit_manager/core/error/error_manager.dart';
 import 'package:m_cubit/caching_service/caching_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'core/app/app_widget.dart';
-import 'core/injection/injection_container.dart' as di;
-import 'core/util/shared_preferences.dart';
+import 'package:livekit_manager/core/app/app_widget.dart';
+import 'package:livekit_manager/core/injection/injection_container.dart' as di;
+import 'package:livekit_manager/core/util/shared_preferences.dart';
 
 // final flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 

@@ -8,7 +8,7 @@ import 'package:livekit_manager/features/user/data/request/create_user_request.d
 import 'package:livekit_manager/features/user/data/response/user_response.dart';
 import 'package:m_cubit/m_cubit.dart';
 
-import '../../../../core/error/error_manager.dart';
+import 'package:livekit_manager/core/error/error_manager.dart';
 
 part 'users_state.dart';
 
@@ -24,12 +24,12 @@ class UsersCubit extends MCubit<UsersInitial> {
   //region getData
 
   void getDataFromCache() => getFromCache(
-        fromJson: User.fromJson,
-        state: state,
-        onSuccess: (data) {
-          emit(state.copyWith(result: data));
-        },
-      );
+    fromJson: User.fromJson,
+    state: state,
+    onSuccess: (data) {
+      emit(state.copyWith(result: data));
+    },
+  );
 
   Future<void> getData({bool newData = false}) async {
     await getDataAbstract(
