@@ -29,8 +29,6 @@ import '../features/user/ui/pages/user_page.dart';
 import '../features/user/ui/pages/users_page.dart';
 import '../services/signal_r/bloc/signal_r_cubit/signal_r_cubit.dart';
 
-
-
 final goRouter = GoRouter(
   navigatorKey: sl<GlobalKey<NavigatorState>>(),
   routes: [
