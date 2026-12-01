@@ -3,15 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 
-import '../../generated/assets.dart';
+import 'package:lk_assistant/generated/assets.dart';
 
 class NotFoundWidget extends StatelessWidget {
-  const NotFoundWidget({
-    super.key,
-    this.text,
-    this.icon,
-    this.child,
-  });
+  const NotFoundWidget({super.key, this.text, this.icon, this.child});
 
   final String? text;
   final Widget? child;
@@ -21,11 +16,7 @@ class NotFoundWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        ImageMultiType(
-          url: icon ?? Assets.iconsEmpty,
-          height: 1.0.sh,
-          width: 1.0.sw,
-        ),
+        ImageMultiType(url: icon ?? Assets.iconsEmpty, height: 1.0.sh, width: 1.0.sw),
         Positioned(
           bottom: 0.2.sh,
           child: DrawableText(
@@ -35,7 +26,7 @@ class NotFoundWidget extends StatelessWidget {
             matchParent: true,
             textAlign: TextAlign.center,
           ),
-        )
+        ),
       ],
     );
   }

@@ -8,10 +8,11 @@ import 'package:lk_assistant/core/error/error_manager.dart';
 import 'package:m_cubit/caching_service/caching_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'core/app/app_widget.dart';
-import 'core/injection/injection_container.dart' as di;
-import 'core/util/shared_preferences.dart';
+import 'package:lk_assistant/core/app/app_widget.dart';
+import 'package:lk_assistant/core/injection/injection_container.dart' as di;
+import 'package:lk_assistant/core/util/shared_preferences.dart';
 import 'package:flutter_web_plugins/flutter_web_plugins.dart';
+
 // final flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
 void main() async {
@@ -23,11 +24,7 @@ void main() async {
 
   // await AppInfoService.initial();
 
-  await CachingService.initial(
-    onError: (second) => showErrorFromApi(second),
-    version: 3,
-    timeInterval: 60,
-  );
+  await CachingService.initial(onError: (second) => showErrorFromApi(second), version: 3, timeInterval: 60);
   if (kIsWeb) {
     GoRouter.optionURLReflectsImperativeAPIs = true;
   }

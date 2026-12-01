@@ -2,16 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
-import '../../strings/app_color_manager.dart';
+import 'package:lk_assistant/core/strings/app_color_manager.dart';
 
 class RefreshWidget extends StatefulWidget {
-  const RefreshWidget({
-    super.key,
-    required this.child,
-    this.onRefresh,
-    required this.isLoading,
-    this.padding,
-  });
+  const RefreshWidget({super.key, required this.child, this.onRefresh, required this.isLoading, this.padding});
 
   final Widget child;
   final Function()? onRefresh;

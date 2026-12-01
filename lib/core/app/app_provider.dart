@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
-import 'app_widget.dart';
+import 'package:lk_assistant/core/app/app_widget.dart';
 
 class AppProvider {
   //region UI Helpers
@@ -11,5 +11,5 @@ class AppProvider {
     }
   }
 
-//endregion
+  //endregion
 }

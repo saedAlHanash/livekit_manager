@@ -3,10 +3,10 @@ import 'dart:math';
 import 'package:http/http.dart' as http;
 import 'package:m_cubit/command.dart';
 
-import '../../../generated/l10n.dart';
-import '../../strings/enum_manager.dart';
-import '../api_url.dart';
-import 'log_api.dart';
+import 'package:lk_assistant/generated/l10n.dart';
+import 'package:lk_assistant/core/strings/enum_manager.dart';
+import 'package:lk_assistant/core/api_manager/api_url.dart';
+import 'package:lk_assistant/core/api_manager/helpers_api/log_api.dart';
 
 const connectionTimeOut = Duration(seconds: 240);
 
@@ -101,11 +101,12 @@ Uri getUri({
   }
 
   logRequest(
-      type: type,
-      url: url,
-      q: {}
-        ..addAll(query ?? {})
-        ..addAll(body ?? {}));
+    type: type,
+    url: url,
+    q: {}
+      ..addAll(query ?? {})
+      ..addAll(body ?? {}),
+  );
   return uri;
 }
 

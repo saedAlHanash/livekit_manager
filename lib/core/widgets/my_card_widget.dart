@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../util/my_style.dart';
+import 'package:lk_assistant/core/util/my_style.dart';
 
 class MyCardWidget extends StatelessWidget {
   const MyCardWidget({
@@ -34,9 +34,7 @@ class MyCardWidget extends StatelessWidget {
       clipBehavior: Clip.hardEdge,
       elevation: elevation,
       shadowColor: Colors.black26,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(radios ?? MyStyle.cardRadios),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radios ?? MyStyle.cardRadios)),
       child: cardChild,
     );
   }

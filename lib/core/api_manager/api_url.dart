@@ -3,7 +3,10 @@ class GetUrl {
   static const room = 'Room/Get';
   static const user = 'user/Get';
   static const home = 'home/Get';
-//
+
+  /// Exchanges a session code for a LiveKit token + url (hosted on [sharingHostName]).
+  static const getSharingToken = 'Meeting/GetSharingToken';
+  //
 }
 
 class PostUrl {
@@ -39,8 +42,10 @@ class PostUrl {
 
   static const kick = 'Index/Kick';
 
+  static const updateParticipant = 'Index/UpdateParticipant';
+
   static const sendMessage = 'Index/SendData';
-//
+  //
 }
 
 class PutUrl {
@@ -48,7 +53,7 @@ class PutUrl {
   static const updateRoom = 'Room/Update';
   static const updateUser = 'user/Update';
   static const updateHome = 'home/Update';
-//
+  //
 }
 
 class DeleteUrl {
@@ -56,7 +61,7 @@ class DeleteUrl {
   static const deleteRoom = 'Room/Delete';
   static const deleteUser = 'user/Delete';
   static const deleteHome = 'home/Delete';
-//
+  //
 }
 
 class PatchUrl {
@@ -71,6 +76,9 @@ const wsLiveUrl = 'wss://coretest-4xi5uo5z.livekit.cloud';
 
 const localUrl = '192.168.1.69:5002';
 const liveUrl = 'coretik-be.coretech-mena.com';
+
+/// Backend that issues sharing tokens from a session code.
+const sharingHostName = 'mmsv2-be.coretech-mena.com';
 
 String get baseUrl {
   // return localUrl;

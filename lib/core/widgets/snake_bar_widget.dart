@@ -1,5 +1,6 @@
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
+import 'package:image_multi_type/image_multi_type.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lk_assistant/core/strings/enum_manager.dart';
 
@@ -11,7 +12,7 @@ class SnakeBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget icon = IconButton(
-      icon: const Icon(Icons.cancel, color: Colors.white),
+      icon: const ImageMultiType(url: Icons.cancel, color: Colors.white),
       onPressed: () => ScaffoldMessenger.of(context).clearSnackBars(),
     );
 

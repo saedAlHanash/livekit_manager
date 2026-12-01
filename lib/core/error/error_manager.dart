@@ -1,12 +1,11 @@
 import 'package:collection/collection.dart';
 import 'package:http/http.dart';
-import 'package:lk_assistant/core/app/app_provider.dart';
 import 'package:lk_assistant/core/extensions/extensions.dart';
 import 'package:m_cubit/abstraction.dart';
 
-import '../../generated/l10n.dart';
-import '../app/app_widget.dart';
-import '../util/snack_bar_message.dart';
+import 'package:lk_assistant/generated/l10n.dart';
+import 'package:lk_assistant/core/app/app_widget.dart';
+import 'package:lk_assistant/core/util/snack_bar_message.dart';
 
 class ErrorManager {
   static String getApiError(Response response) {
@@ -56,12 +55,12 @@ class ErrorBody {
   }
 
   Map<String, dynamic> toJson() => {
-        "statusCode": statusCode,
-        "handled": handled,
-        "message": message,
-        "detail": detail,
-        "extensions": extensions?.toJson(),
-      };
+    "statusCode": statusCode,
+    "handled": handled,
+    "message": message,
+    "detail": detail,
+    "extensions": extensions?.toJson(),
+  };
 }
 
 class Extensions {

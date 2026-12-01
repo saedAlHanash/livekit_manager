@@ -17,23 +17,14 @@ class HomeCubit extends MCubit<HomeInitial> {
   @override
   String get filter => state.filter;
 
-  Future<void> getData({bool newData = false,  String? homeId}) async {
+  Future<void> getData({bool newData = false, String? homeId}) async {
     emit(state.copyWith(request: homeId));
 
-    await getDataAbstract(
-      fromJson: Home.fromJson,
-      state: state,
-      getDataApi: _getData,
-      newData: newData,
-    );
+    await getDataAbstract(fromJson: Home.fromJson, state: state, getDataApi: _getData, newData: newData);
   }
 
   Future<Pair<Home?, String?>> _getData() async {
-    final response = await APIService().callApi(
-      type: ApiType.get,
-      url: GetUrl.home,
-      query: {'Id': state.request},
-    );
+    final response = await APIService().callApi(type: ApiType.get, url: GetUrl.home, query: {'Id': state.request});
 
     if (response.statusCode.success) {
       return Pair(Home.fromJson(response.jsonBody), null);
@@ -48,4 +39,3 @@ class HomeCubit extends MCubit<HomeInitial> {
     emit(state.copyWith(result: home));
   }
 }
- 

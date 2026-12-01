@@ -1,26 +1,17 @@
-import '../response/user_response.dart';
+import 'package:lk_assistant/features/user/data/response/user_response.dart';
 
 class CreateUserRequest {
-  CreateUserRequest({
-    required this.id,
-  });
+  CreateUserRequest({required this.id});
 
   final String id;
 
   factory CreateUserRequest.fromJson(Map<String, dynamic> json) {
-    return CreateUserRequest(
-      id: json["id"] ?? "",
-    );
+    return CreateUserRequest(id: json["id"] ?? "");
   }
 
   factory CreateUserRequest.fromUser(User user) {
-    return CreateUserRequest(
-      id: user.id.toString(),
-    );
+    return CreateUserRequest(id: user.id.toString());
   }
 
-  Map<String, dynamic> toJson() => {
-        "id": id,
-      };
+  Map<String, dynamic> toJson() => {"id": id};
 }
-

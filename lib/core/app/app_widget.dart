@@ -7,20 +7,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:lk_assistant/features/home/bloc/home_cubit/home_cubit.dart';
 
-import '../../features/room/bloc/my_status_cubit/my_status_cubit.dart';
-import '../../features/room/bloc/room_cubit/room_cubit.dart';
-import '../../features/room/bloc/user_control_cubit/user_control_cubit.dart';
-import '../../generated/assets.dart';
-import '../../generated/l10n.dart';
-import '../../router/go_router.dart';
+import 'package:lk_assistant/features/room/bloc/my_status_cubit/my_status_cubit.dart';
+import 'package:lk_assistant/features/room/bloc/room_cubit/room_cubit.dart';
+import 'package:lk_assistant/features/room/bloc/user_control_cubit/user_control_cubit.dart';
+import 'package:lk_assistant/generated/assets.dart';
+import 'package:lk_assistant/generated/l10n.dart';
+import 'package:lk_assistant/router/go_router.dart';
 
-import '../api_manager/api_service.dart';
-import '../api_manager/api_url.dart';
-import '../app_theme.dart';
-import '../injection/injection_container.dart';
-import '../util/shared_preferences.dart';
-import 'app_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:lk_assistant/core/api_manager/api_service.dart';
+import 'package:lk_assistant/core/api_manager/api_url.dart';
+import 'package:lk_assistant/core/app_theme.dart';
+import 'package:lk_assistant/core/injection/injection_container.dart';
+import 'package:lk_assistant/core/util/shared_preferences.dart';
+import 'package:lk_assistant/core/app/app_provider.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -51,10 +50,7 @@ class MyAppState extends State<MyApp> {
     S.load(Locale(AppSharedPreference.getLocal));
 
     setImageMultiTypeErrorImage(
-      const Opacity(
-        opacity: 0.3,
-        child: ImageMultiType(url: Assets.iconsLogo, height: 30.0, width: 30.0),
-      ),
+      const Opacity(opacity: 0.3, child: ImageMultiType(url: Assets.iconsLogo, height: 30.0, width: 30.0)),
     );
 
     super.initState();
@@ -63,10 +59,7 @@ class MyAppState extends State<MyApp> {
   @override
   void dispose() {
     // Unlock to portrait mode
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
+    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 
     super.dispose();
   }
@@ -77,7 +70,7 @@ class MyAppState extends State<MyApp> {
     setState(() {});
   }
 
-//changeThem
+  //changeThem
   Future<void> changeThem(ThemeMode mode) async {
     await AppSharedPreference.setThemeMode(mode);
     setState(() {});
@@ -118,9 +111,7 @@ class MyAppState extends State<MyApp> {
                   ),
                   BlocProvider(create: (_) => sl<MyStatusCubit>()),
                   BlocProvider(create: (_) => sl<UserControlCubit>()),
-                  BlocProvider(
-                    create: (context) => sl<HomeCubit>(),
-                  )
+                  BlocProvider(create: (context) => sl<HomeCubit>()),
                 ],
                 child: MediaQuery(
                   data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1)),

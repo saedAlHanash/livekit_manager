@@ -3,26 +3,26 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lk_assistant/core/api_manager/api_url.dart';
 
-import '../core/app/app_widget.dart';
-import '../core/injection/injection_container.dart';
-import '../core/util/shared_preferences.dart';
-import '../features/home/bloc/home_cubit/home_cubit.dart';
-import '../features/home/bloc/homes_cubit/homes_cubit.dart';
-import '../features/home/ui/pages/home_page.dart';
-import '../features/home/ui/pages/home_page1.dart';
-import '../features/home/ui/pages/homes_page.dart';
-import '../features/room/bloc/room_cubit/room_cubit.dart';
-import '../features/room/bloc/rooms_cubit/rooms_cubit.dart';
-import '../features/room/ui/pages/rooms_page.dart';
-import '../features/setting/bloc/setting_cubit/setting_cubit.dart';
-import '../features/setting/bloc/settings_cubit/settings_cubit.dart';
-import '../features/setting/ui/pages/setting_page.dart';
-import '../features/setting/ui/pages/settings_page.dart';
-import '../features/splash/ui/spalsh_page.dart';
-import '../features/user/bloc/user_cubit/user_cubit.dart';
-import '../features/user/bloc/users_cubit/users_cubit.dart';
-import '../features/user/ui/pages/user_page.dart';
-import '../features/user/ui/pages/users_page.dart';
+import 'package:lk_assistant/core/app/app_widget.dart';
+import 'package:lk_assistant/core/injection/injection_container.dart';
+import 'package:lk_assistant/core/util/shared_preferences.dart';
+import 'package:lk_assistant/features/home/bloc/home_cubit/home_cubit.dart';
+import 'package:lk_assistant/features/home/bloc/homes_cubit/homes_cubit.dart';
+import 'package:lk_assistant/features/home/bloc/sharing_token_cubit/sharing_token_cubit.dart';
+import 'package:lk_assistant/features/home/ui/pages/home_page.dart';
+import 'package:lk_assistant/features/home/ui/pages/homes_page.dart';
+import 'package:lk_assistant/features/room/bloc/room_cubit/room_cubit.dart';
+import 'package:lk_assistant/features/room/bloc/rooms_cubit/rooms_cubit.dart';
+import 'package:lk_assistant/features/room/ui/pages/rooms_page.dart';
+import 'package:lk_assistant/features/setting/bloc/setting_cubit/setting_cubit.dart';
+import 'package:lk_assistant/features/setting/bloc/settings_cubit/settings_cubit.dart';
+import 'package:lk_assistant/features/setting/ui/pages/setting_page.dart';
+import 'package:lk_assistant/features/setting/ui/pages/settings_page.dart';
+import 'package:lk_assistant/features/splash/ui/spalsh_page.dart';
+import 'package:lk_assistant/features/user/bloc/user_cubit/user_cubit.dart';
+import 'package:lk_assistant/features/user/bloc/users_cubit/users_cubit.dart';
+import 'package:lk_assistant/features/user/ui/pages/user_page.dart';
+import 'package:lk_assistant/features/user/ui/pages/users_page.dart';
 
 final goRouter = GoRouter(
   navigatorKey: sl<GlobalKey<NavigatorState>>(),
@@ -36,11 +36,7 @@ final goRouter = GoRouter(
       builder: (_, state) {
         String settingId = state.uri.queryParameters['id'] ?? '';
         return MultiBlocProvider(
-          providers: [
-            BlocProvider(
-              create: (context) => sl<SettingCubit>()..getData(settingId: settingId),
-            ),
-          ],
+          providers: [BlocProvider(create: (context) => sl<SettingCubit>()..getData(settingId: settingId))],
           child: SettingPage(),
         );
       },
@@ -52,11 +48,7 @@ final goRouter = GoRouter(
       name: RouteName.settings,
       builder: (_, state) {
         return MultiBlocProvider(
-          providers: [
-            BlocProvider(
-              create: (context) => sl<SettingsCubit>()..getData(),
-            ),
-          ],
+          providers: [BlocProvider(create: (context) => sl<SettingsCubit>()..getData())],
           child: SettingsPage(),
         );
       },
@@ -70,16 +62,8 @@ final goRouter = GoRouter(
       path: RouteName.room,
       name: RouteName.room,
       builder: (_, state) {
-        String roomId = state.uri.queryParameters['id'] ?? '';
-        final extra = state.extra as List<dynamic>;
-        if (state.extra is! List) {
-          // if (kIsWeb) web.window.history.back();
-        }
-
         return MultiBlocProvider(
-          providers: [
-            BlocProvider(create: (context) => sl<RoomCubit>()),
-          ],
+          providers: [BlocProvider(create: (context) => sl<RoomCubit>())],
           child: Container(),
         );
       },
@@ -91,11 +75,7 @@ final goRouter = GoRouter(
       name: RouteName.rooms,
       builder: (_, state) {
         return MultiBlocProvider(
-          providers: [
-            BlocProvider(
-              create: (context) => sl<RoomsCubit>()..getData(),
-            ),
-          ],
+          providers: [BlocProvider(create: (context) => sl<RoomsCubit>()..getData())],
           child: RoomsPage(),
         );
       },
@@ -111,11 +91,7 @@ final goRouter = GoRouter(
       builder: (_, state) {
         String userId = state.uri.queryParameters['id'] ?? '';
         return MultiBlocProvider(
-          providers: [
-            BlocProvider(
-              create: (context) => sl<UserCubit>()..getData(userId: userId),
-            ),
-          ],
+          providers: [BlocProvider(create: (context) => sl<UserCubit>()..getData(userId: userId))],
           child: UserPage(),
         );
       },
@@ -127,11 +103,7 @@ final goRouter = GoRouter(
       name: RouteName.users,
       builder: (_, state) {
         return MultiBlocProvider(
-          providers: [
-            BlocProvider(
-              create: (context) => sl<UsersCubit>()..getData(),
-            ),
-          ],
+          providers: [BlocProvider(create: (context) => sl<UsersCubit>()..getData())],
           child: UsersPage(),
         );
       },
@@ -163,14 +135,10 @@ final goRouter = GoRouter(
         String homeId = state.uri.queryParameters['id'] ?? '';
         return MultiBlocProvider(
           providers: [
-            BlocProvider(
-              create: (context) => sl<HomeCubit>()..getData(homeId: homeId),
-            ),
+            BlocProvider(create: (context) => sl<HomeCubit>()..getData(homeId: homeId)),
+            BlocProvider(create: (context) => sl<SharingTokenCubit>()),
           ],
-          child: HomePage(
-            link: link,
-            token: token,
-          ),
+          child: HomePage(link: link, token: token),
         );
       },
     ),
@@ -181,11 +149,7 @@ final goRouter = GoRouter(
       name: RouteName.homes,
       builder: (_, state) {
         return MultiBlocProvider(
-          providers: [
-            BlocProvider(
-              create: (context) => sl<HomesCubit>()..getData(),
-            ),
-          ],
+          providers: [BlocProvider(create: (context) => sl<HomesCubit>()..getData())],
           child: HomesPage(),
         );
       },
@@ -198,7 +162,7 @@ final goRouter = GoRouter(
       path: RouteName.splash,
       name: RouteName.splash,
       builder: (_, state) {
-        return const SplashScreenPage();
+        return SplashScreenPage(queryParameters: state.uri.queryParameters);
       },
     ),
 

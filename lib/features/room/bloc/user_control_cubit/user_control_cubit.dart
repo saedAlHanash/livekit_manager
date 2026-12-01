@@ -1,154 +1,79 @@
+import 'package:http/http.dart' as http;
 import 'package:livekit_client/livekit_client.dart';
-import 'package:m_cubit/m_cubit.dart';
+import 'package:lk_assistant/core/api_manager/api_service.dart';
+import 'package:lk_assistant/core/api_manager/api_url.dart';
 import 'package:lk_assistant/core/extensions/extensions.dart';
-
-import '../../../../core/api_manager/api_service.dart';
-import '../../../../core/api_manager/api_url.dart';
-import '../../../../core/strings/enum_manager.dart';
-import '../../data/request/change_track_request.dart';
-import '../../data/request/update_participant_request.dart';
+import 'package:lk_assistant/core/strings/enum_manager.dart';
+import 'package:lk_assistant/features/room/data/request/change_track_request.dart';
+import 'package:lk_assistant/features/room/data/request/update_participant_request.dart';
+import 'package:m_cubit/abstraction.dart';
 
 part 'user_control_state.dart';
 
+/// Participant permission actions. Every action is a POST to the LiveKit manager backend;
+/// endpoints and request bodies must stay unchanged (shared with the other apps).
 class UserControlCubit extends MCubit<UserControlInitial> {
   UserControlCubit() : super(UserControlInitial.initial());
 
-  @override
-  get mState => state;
+  //region Helpers
 
-  Future<void> suspend(String userId) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading));
-    final result = await APIService().callApi(
-      url: PostUrl.suspend,
-      type: ApiType.post,
-      body: state.updateRequest.toJson()..addAll({'identity': userId}),
+  /// Runs one backend call and keeps the UI state in sync:
+  /// - `statuses` behaves exactly as before.
+  /// - `pendingIds` tracks every in-flight action so each participant can show its own loading.
+  Future<void> _run(String key, Future<http.Response> Function() call) async {
+    emit(state.copyWith(statuses: .loading, id: key, pendingIds: {...state.pendingIds, key}));
+
+    final result = await call();
+
+    emit(
+      state.copyWith(
+        statuses: result.statusCode.success ? .done : .error,
+        pendingIds: {...state.pendingIds}..remove(key),
+      ),
     );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
   }
 
-  Future<void> resume(String userId) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading));
-    final result = await APIService().callApi(
-      url: PostUrl.resume,
-      type: ApiType.post,
-      body: state.updateRequest.toJson()..addAll({'identity': userId}),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
+  Future<http.Response> _post(String url, [Map<String, dynamic> extra = const {}]) {
+    return APIService().callApi(url: url, type: .post, body: state.updateRequest.toJson()..addAll(extra));
   }
 
-  Future<void> suspendAll() async {
-    emit(state.copyWith(statuses: CubitStatuses.loading));
-    final result = await APIService().callApi(
-      url: PostUrl.suspendAll,
-      type: ApiType.post,
-      body: state.updateRequest.toJson(),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  //endregion
 
-  Future<void> resumeAll() async {
-    emit(state.copyWith(statuses: CubitStatuses.loading));
-    final result = await APIService().callApi(
-      url: PostUrl.resumeAll,
-      type: ApiType.post,
-      body: state.updateRequest.toJson(),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  //region Room-wide actions
 
-  Future<void> allowScreenShare(String userId) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading));
-    final result = await APIService().callApi(
-      url: PostUrl.allowScreenShare,
-      type: ApiType.post,
-      body: state.updateRequest.toJson()..addAll({'identity': userId}),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  Future<void> suspendAll() => _run(UserControlInitial.roomKey, () => _post(PostUrl.suspendAll));
 
-  Future<void> stopScreenShare(String userId) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading));
-    final result = await APIService().callApi(
-      url: PostUrl.stopScreenShare,
-      type: ApiType.post,
-      body: state.updateRequest.toJson()..addAll({'identity': userId}),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  Future<void> resumeAll() => _run(UserControlInitial.roomKey, () => _post(PostUrl.resumeAll));
 
-  Future<void> allowCamera(String userId) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading));
-    final result = await APIService().callApi(
-      url: PostUrl.allowCamera,
-      type: ApiType.post,
-      body: state.updateRequest.toJson()..addAll({'identity': userId}),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  //endregion
 
-  Future<void> stopCamera(String userId) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading));
-    final result = await APIService().callApi(
-      url: PostUrl.stopCamera,
-      type: ApiType.post,
-      body: state.updateRequest.toJson()..addAll({'identity': userId}),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  //region Participant actions
 
-  Future<void> allowAudio(String userId) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading));
-    final result = await APIService().callApi(
-      url: PostUrl.allowAudio,
-      type: ApiType.post,
-      body: state.updateRequest.toJson()..addAll({'identity': userId}),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  Future<void> suspend(String userId) => _run(userId, () => _post(PostUrl.suspend, {'identity': userId}));
 
-  Future<void> stopAudio(String userId) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading));
-    final result = await APIService().callApi(
-      url: PostUrl.stopAudio,
-      type: ApiType.post,
-      body: state.updateRequest.toJson()..addAll({'identity': userId}),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  Future<void> resume(String userId) => _run(userId, () => _post(PostUrl.resume, {'identity': userId}));
 
-  Future<void> revoke(Participant participant, PermissionType type) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading, id: participant));
-    final result = await APIService().callApi(
-      url: 'Index/UpdateParticipant',
-      type: ApiType.post,
-      body: state.updateRequest.toJson()
-        ..addAll(
-          type.revokePermissions(participant),
-        ),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  Future<void> allowScreenShare(String userId) =>
+      _run(userId, () => _post(PostUrl.allowScreenShare, {'identity': userId}));
 
-  Future<void> grant(Participant participant, PermissionType type) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading, id: participant));
-    final result = await APIService().callApi(
-      url: 'Index/UpdateParticipant',
-      type: ApiType.post,
-      body: state.updateRequest.toJson()
-        ..addAll(
-          type.grantPermissions(participant),
-        ),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  Future<void> stopScreenShare(String userId) =>
+      _run(userId, () => _post(PostUrl.stopScreenShare, {'identity': userId}));
 
-  Future<void> kick(String participant) async {
-    emit(state.copyWith(statuses: CubitStatuses.loading, id: participant));
-    final result = await APIService().callApi(
-      url: PostUrl.kick,
-      type: ApiType.post,
-      body: state.updateRequest.toJson()..addAll({'identity': participant}),
-    );
-    emit(state.copyWith(statuses: result.statusCode.success ? CubitStatuses.done : CubitStatuses.error));
-  }
+  Future<void> allowCamera(String userId) => _run(userId, () => _post(PostUrl.allowCamera, {'identity': userId}));
+
+  Future<void> stopCamera(String userId) => _run(userId, () => _post(PostUrl.stopCamera, {'identity': userId}));
+
+  Future<void> allowAudio(String userId) => _run(userId, () => _post(PostUrl.allowAudio, {'identity': userId}));
+
+  Future<void> stopAudio(String userId) => _run(userId, () => _post(PostUrl.stopAudio, {'identity': userId}));
+
+  Future<void> revoke(Participant participant, PermissionType type) =>
+      _run(participant.identity, () => _post(PostUrl.updateParticipant, type.revokePermissions(participant)));
+
+  Future<void> grant(Participant participant, PermissionType type) =>
+      _run(participant.identity, () => _post(PostUrl.updateParticipant, type.grantPermissions(participant)));
+
+  Future<void> kick(String participant) => _run(participant, () => _post(PostUrl.kick, {'identity': participant}));
+
+  //endregion
 }

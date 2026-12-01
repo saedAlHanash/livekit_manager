@@ -16,15 +16,15 @@ import 'package:lk_assistant/core/strings/enum_manager.dart';
 import 'package:m_cubit/abstraction.dart';
 import 'package:m_cubit/util.dart';
 
-import '../../generated/assets.dart';
-import '../../generated/l10n.dart';
-import '../api_manager/api_service.dart';
-import '../api_manager/api_url.dart';
-import '../app/app_widget.dart';
-import '../error/error_manager.dart';
-import '../util/pair_class.dart';
-import '../util/snack_bar_message.dart';
-import '../widgets/spinner_widget.dart';
+import 'package:lk_assistant/generated/assets.dart';
+import 'package:lk_assistant/generated/l10n.dart';
+import 'package:lk_assistant/core/api_manager/api_service.dart';
+import 'package:lk_assistant/core/api_manager/api_url.dart';
+import 'package:lk_assistant/core/app/app_widget.dart';
+import 'package:lk_assistant/core/error/error_manager.dart';
+import 'package:lk_assistant/core/util/pair_class.dart';
+import 'package:lk_assistant/core/util/snack_bar_message.dart';
+import 'package:lk_assistant/core/widgets/spinner_widget.dart';
 import 'package:livekit_client/livekit_client.dart' as lk;
 
 extension SplitByLength on String {
@@ -154,25 +154,17 @@ extension SplitByLength on String {
         GestureDetector(
           onTap: () {
             Clipboard.setData(ClipboardData(text: this));
-            ScaffoldMessenger.of(ctx!).showSnackBar(
-              SnackBar(content: Text(S().textCopiedToClipboard)),
-            );
+            ScaffoldMessenger.of(ctx!).showSnackBar(SnackBar(content: DrawableText(text: S().textCopiedToClipboard)));
           },
           child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: Colors.white12,
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: Colors.white12),
             padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 1.0).r,
             margin: EdgeInsets.symmetric(vertical: 3.0).r,
             child: DrawableText(
               text: this,
               maxLength: 4,
               drawablePadding: 5.0.w,
-              drawableEnd: ImageMultiType(
-                url: Icons.copy,
-                height: 15.0.r,
-              ),
+              drawableEnd: ImageMultiType(url: Icons.copy, height: 15.0.r),
             ),
           ),
         ),
@@ -243,57 +235,51 @@ extension MaxInt on num {
   String get percentage => '$this%';
 
   Widget get formatPriceWidget => Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          DrawableText(text: oCcy.format(this), size: 12.0.sp),
-          DrawableText(text: ' SAR', fontWeight: FontWeight.bold, size: 9.0.sp),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.end,
+    children: [
+      DrawableText(text: oCcy.format(this), size: 12.0.sp),
+      DrawableText(text: ' SAR', fontWeight: FontWeight.bold, size: 9.0.sp),
+    ],
+  );
 
   Widget get counterWidget => Container(
-        height: 40.0.r,
-        width: 40.0.r,
-        margin: EdgeInsetsDirectional.only(end: 10),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: AppColorManager.mainColorDark,
-        ),
-        alignment: Alignment.center,
-        child: DrawableText(
-          text: this == 0 ? '' : toInt().toString().padLeft(2, '0'),
-          // color: AppColorManager.mainColor,
-        ),
-      );
+    height: 40.0.r,
+    width: 40.0.r,
+    margin: EdgeInsetsDirectional.only(end: 10),
+    decoration: BoxDecoration(shape: BoxShape.circle, color: AppColorManager.mainColorDark),
+    alignment: Alignment.center,
+    child: DrawableText(
+      text: this == 0 ? '' : toInt().toString().padLeft(2, '0'),
+      // color: AppColorManager.mainColor,
+    ),
+  );
 
   Widget get changePercentageUsd => Container(
-        height: 24,
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        margin: const EdgeInsets.symmetric(horizontal: 4),
-        alignment: Alignment.center,
-        decoration: ShapeDecoration(
-          color:
-              this < 0 ? AppColorManager.redPrice.withValues(alpha: 0.5) : AppColorManager.green.withValues(alpha: 0.5),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(4.0),
-          ),
-        ),
-        child: DrawableText(
-          text: '%${toStringAsFixed(3)}',
-          textAlign: TextAlign.center,
-          color: this < 0 ? AppColorManager.redPrice : AppColorManager.green,
-          // fontWeight: FontWeight.bold,
-        ),
-      );
+    height: 24,
+    padding: const EdgeInsets.symmetric(horizontal: 4),
+    margin: const EdgeInsets.symmetric(horizontal: 4),
+    alignment: Alignment.center,
+    decoration: ShapeDecoration(
+      color: this < 0 ? AppColorManager.redPrice.withValues(alpha: 0.5) : AppColorManager.green.withValues(alpha: 0.5),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.0)),
+    ),
+    child: DrawableText(
+      text: '%${toStringAsFixed(3)}',
+      textAlign: TextAlign.center,
+      color: this < 0 ? AppColorManager.redPrice : AppColorManager.green,
+      // fontWeight: FontWeight.bold,
+    ),
+  );
 
   Widget get changeAmountUsd => DrawableText(
-        textAlign: TextAlign.center,
-        text: '${this < 0 ? '-' : ''}'
-            '\$${abs().toStringAsFixed(3)}',
-        fontWeight: FontWeight.bold,
-        size: 18.0.sp,
-        color:
-            this < 0 ? AppColorManager.redPrice.withValues(alpha: 0.5) : AppColorManager.green.withValues(alpha: 0.5),
-      );
+    textAlign: TextAlign.center,
+    text:
+        '${this < 0 ? '-' : ''}'
+        '\$${abs().toStringAsFixed(3)}',
+    fontWeight: FontWeight.bold,
+    size: 18.0.sp,
+    color: this < 0 ? AppColorManager.redPrice.withValues(alpha: 0.5) : AppColorManager.green.withValues(alpha: 0.5),
+  );
 }
 
 extension NeedUpdateEnumH on NeedUpdateEnum {
@@ -483,13 +469,7 @@ extension DateUtcHelper on DateTime {
     final hours = difference.inHours.abs() % 24;
     final minutes = difference.inMinutes.abs() % 60;
     final seconds = difference.inSeconds.abs() % 60;
-    return FormatDateTime(
-      months: months,
-      days: days,
-      hours: hours,
-      minutes: minutes,
-      seconds: seconds,
-    );
+    return FormatDateTime(months: months, days: days, hours: hours, minutes: minutes, seconds: seconds);
   }
 
   String formatDurationHtml({DateTime? serverDate}) {
@@ -522,10 +502,7 @@ extension DateUtcHelper on DateTime {
     String htmlResult = formattedDuration.toString().trim().replaceFirst(S().and, '');
 
     // Custom color for the word "result"
-    htmlResult = htmlResult.replaceAll(
-      'result',
-      '<span style="color: yourCustomColor;">result</span>',
-    );
+    htmlResult = htmlResult.replaceAll('result', '<span style="color: yourCustomColor;">result</span>');
 
     return htmlResult;
   }
@@ -780,14 +757,14 @@ extension ParticipantPermissionsH on ParticipantPermissions {
 
 extension ConnectionQualityH on ConnectionQuality {
   Widget get icon => ImageMultiType(
-        url: this == ConnectionQuality.poor ? Icons.wifi_off_outlined : Icons.wifi,
-        color: {
-          ConnectionQuality.excellent: Colors.green,
-          ConnectionQuality.good: Colors.orange,
-          ConnectionQuality.poor: Colors.red,
-        }[this],
-        height: 16.0.dg,
-      );
+    url: this == ConnectionQuality.poor ? Icons.wifi_off_outlined : Icons.wifi,
+    color: {
+      ConnectionQuality.excellent: Colors.green,
+      ConnectionQuality.good: Colors.orange,
+      ConnectionQuality.poor: Colors.red,
+    }[this],
+    height: 16.0.dg,
+  );
 }
 
 extension ConnectionStateH on lk.ConnectionState {

@@ -9,14 +9,15 @@ import 'package:lk_assistant/features/user/bloc/users_cubit/users_cubit.dart';
 
 import 'package:lk_assistant/features/home/bloc/home_cubit/home_cubit.dart';
 import 'package:lk_assistant/features/home/bloc/homes_cubit/homes_cubit.dart';
+import 'package:lk_assistant/features/home/bloc/sharing_token_cubit/sharing_token_cubit.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../features/room/bloc/my_status_cubit/my_status_cubit.dart';
-import '../../features/room/bloc/user_control_cubit/user_control_cubit.dart';
+import 'package:lk_assistant/features/room/bloc/my_status_cubit/my_status_cubit.dart';
+import 'package:lk_assistant/features/room/bloc/user_control_cubit/user_control_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -41,6 +42,7 @@ Future<void> init() async {
   //region home
   sl.registerFactory(() => HomeCubit());
   sl.registerFactory(() => HomesCubit());
+  sl.registerFactory(() => SharingTokenCubit());
   //endregion
 
   //region Core

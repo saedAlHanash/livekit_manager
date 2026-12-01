@@ -8,12 +8,12 @@ import 'package:lk_assistant/features/user/data/response/user_response.dart';
 import 'package:http/http.dart';
 import 'package:m_cubit/m_cubit.dart';
 
-import '../../../../core/error/error_manager.dart';
+import 'package:lk_assistant/core/error/error_manager.dart';
 
 part 'users_state.dart';
 
 class UsersCubit extends MCubit<UsersInitial> {
-  UsersCubit() : super(UsersInitial.initial()) ;
+  UsersCubit() : super(UsersInitial.initial());
 
   @override
   String get nameCache => 'users';
@@ -24,19 +24,15 @@ class UsersCubit extends MCubit<UsersInitial> {
   //region getData
 
   void getDataFromCache() => getFromCache(
-  fromJson: User.fromJson, 
-  state: state,   
-  onSuccess: (data) {
-          emit(state.copyWith(result: data));
-        },);
+    fromJson: User.fromJson,
+    state: state,
+    onSuccess: (data) {
+      emit(state.copyWith(result: data));
+    },
+  );
 
   Future<void> getData({bool newData = false}) async {
-    await getDataAbstract(
-      fromJson: User.fromJson,
-      state: state,
-      getDataApi: _getData,
-      newData: newData,
-    );
+    await getDataAbstract(fromJson: User.fromJson, state: state, getDataApi: _getData, newData: newData);
   }
 
   Future<Pair<List<User>?, String?>> _getData() async {
@@ -140,5 +136,3 @@ class UsersCubit extends MCubit<UsersInitial> {
     emit(state.copyWith(result: list));
   }
 }
-
-   

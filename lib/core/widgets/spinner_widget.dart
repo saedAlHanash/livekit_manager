@@ -7,8 +7,8 @@ import 'package:image_multi_type/image_multi_type.dart';
 import 'package:lk_assistant/core/util/my_style.dart';
 import 'package:lk_assistant/core/widgets/my_text_form_widget.dart';
 
-import '../../generated/l10n.dart';
-import '../strings/app_color_manager.dart';
+import 'package:lk_assistant/generated/l10n.dart';
+import 'package:lk_assistant/core/strings/app_color_manager.dart';
 
 class SpinnerWidget<T> extends StatefulWidget {
   const SpinnerWidget({
@@ -75,9 +75,7 @@ class SpinnerWidgetState<T> extends State<SpinnerWidget<T>> {
                 onTap: () {
                   setState(() => menuSetState(() => item.isSelected = !item.isSelected));
 
-                  widget.onChangedMultiSelect?.call(
-                    widget.items.where((e) => e.isSelected).toList(),
-                  );
+                  widget.onChangedMultiSelect?.call(widget.items.where((e) => e.isSelected).toList());
                 },
                 child: Container(
                   height: double.infinity,
@@ -85,9 +83,9 @@ class SpinnerWidgetState<T> extends State<SpinnerWidget<T>> {
                   child: Row(
                     children: [
                       if (item.isSelected)
-                        Icon(Icons.check_box_outlined)
+                        const ImageMultiType(url: Icons.check_box_outlined)
                       else
-                        const Icon(Icons.check_box_outline_blank),
+                        const ImageMultiType(url: Icons.check_box_outline_blank),
                       5.0.horizontalSpace,
                       Expanded(child: DrawableText(text: item.name ?? '-')),
                     ],
@@ -117,19 +115,10 @@ class SpinnerWidgetState<T> extends State<SpinnerWidget<T>> {
                       e.isSelected = false;
                     }
                   },
-                  icon: ImageMultiType(
-                    url: Icons.cancel_outlined,
-                    color: Colors.red,
-                  ),
+                  icon: ImageMultiType(url: Icons.cancel_outlined, color: Colors.red),
                 )
               : null,
-          drawableStart: item.icon == null
-              ? null
-              : ImageMultiType(
-                  url: item.icon,
-                  height: 17.0.r,
-                  width: 17.0.r,
-                ),
+          drawableStart: item.icon == null ? null : ImageMultiType(url: item.icon, height: 17.0.r, width: 17.0.r),
           drawablePadding: 5.0.w,
         ),
       );
@@ -270,9 +259,7 @@ class SpinnerWidgetState<T> extends State<SpinnerWidget<T>> {
                   });
                 },
                 child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(40.0.r)),
-                  ),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.all(Radius.circular(40.0.r))),
                   alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(horizontal: 10.0).r,
                   child: DrawableText(
@@ -290,46 +277,37 @@ class SpinnerWidgetState<T> extends State<SpinnerWidget<T>> {
   }
 
   ButtonStyleData get buttonStyleData => ButtonStyleData(
-        width: widget.width ?? 0.9.sw,
-        height: 51.0.h,
-        decoration: widget.decoration ??
-            BoxDecoration(
-              color: Theme.of(context).primaryColorDark,
-              borderRadius: BorderRadius.all(Radius.circular(10.0.r)),
-            ),
-        padding: const EdgeInsets.symmetric(horizontal: 10.0).r,
-        elevation: 0,
-      );
+    width: widget.width ?? 0.9.sw,
+    height: 51.0.h,
+    decoration:
+        widget.decoration ??
+        BoxDecoration(
+          color: Theme.of(context).primaryColorDark,
+          borderRadius: BorderRadius.all(Radius.circular(10.0.r)),
+        ),
+    padding: const EdgeInsets.symmetric(horizontal: 10.0).r,
+    elevation: 0,
+  );
 
   MenuItemStyleData get menuItemStyleData => MenuItemStyleData(height: 40.0.h);
 
   DropdownStyleData get dropdownStyleData => DropdownStyleData(
-        width: widget.dropdownWidth,
-        maxHeight: 300.0.h,
-        elevation: 0,
-        padding: EdgeInsets.zero,
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: Theme.of(context).shadowColor,
-              blurRadius: 10.0.r,
-              offset: Offset(0, 6.r),
-            ),
-          ],
-          borderRadius: BorderRadius.circular(8.0.r),
-          color: Theme.of(context).primaryColorDark,
-        ),
-        isOverButton: widget.isOverButton ?? false,
-      );
+    width: widget.dropdownWidth,
+    maxHeight: 300.0.h,
+    elevation: 0,
+    padding: EdgeInsets.zero,
+    decoration: BoxDecoration(
+      boxShadow: [BoxShadow(color: Theme.of(context).shadowColor, blurRadius: 10.0.r, offset: Offset(0, 6.r))],
+      borderRadius: BorderRadius.circular(8.0.r),
+      color: Theme.of(context).primaryColorDark,
+    ),
+    isOverButton: widget.isOverButton ?? false,
+  );
 
   IconStyleData get iconStyleData => IconStyleData(
-        icon: ImageMultiType(
-          url: Icons.expand_more,
-          height: 18.0.r,
-          width: 18.0.r,
-        ),
-        iconSize: 35.0.spMin,
-      );
+    icon: ImageMultiType(url: Icons.expand_more, height: 18.0.r, width: 18.0.r),
+    iconSize: 35.0.spMin,
+  );
 
   DropdownSearchData<SpinnerItem<T>>? get dropdownSearchData => !widget.searchable
       ? null
@@ -346,10 +324,7 @@ class SpinnerWidgetState<T> extends State<SpinnerWidget<T>> {
             ),
           ),
           searchMatchFn: (item, searchValue) {
-            return item.value?.name.toString().toLowerCase().contains(
-                      searchValue.toLowerCase(),
-                    ) ??
-                false;
+            return item.value?.name.toString().toLowerCase().contains(searchValue.toLowerCase()) ?? false;
           },
         );
 

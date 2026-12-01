@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:m_cubit/m_cubit.dart';
 
-import '../app/app_widget.dart';
+import 'package:lk_assistant/core/app/app_widget.dart';
 
 class AppColorManager {
   static const mainColor = Color(0xFF1B7683);

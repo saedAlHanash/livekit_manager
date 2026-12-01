@@ -13,10 +13,7 @@ class SettingsInitial extends AbstractState<List<Setting>> {
   });
 
   factory SettingsInitial.initial() {
-    return  SettingsInitial(
-      result: [],
-      createUpdateRequest: CreateSettingRequest.fromJson({}),
-    );
+    return SettingsInitial(result: [], createUpdateRequest: CreateSettingRequest.fromJson({}));
   }
 
   CreateSettingRequest get cRequest => createUpdateRequest;
@@ -25,15 +22,15 @@ class SettingsInitial extends AbstractState<List<Setting>> {
 
   @override
   List<Object> get props => [
-        statuses,
-        result,
-        error,
-        cubitCrud,
-        if (id != null) id,
-        if (request != null) request,
-        if (filterRequest != null) filterRequest!,
-        if (createUpdateRequest != null) createUpdateRequest!,
-      ];
+    statuses,
+    result,
+    error,
+    cubitCrud,
+    if (id != null) id,
+    if (request != null) request,
+    if (filterRequest != null) filterRequest!,
+    if (createUpdateRequest != null) createUpdateRequest!,
+  ];
 
   SettingsInitial copyWith({
     CubitStatuses? statuses,
@@ -57,4 +54,3 @@ class SettingsInitial extends AbstractState<List<Setting>> {
     );
   }
 }
-

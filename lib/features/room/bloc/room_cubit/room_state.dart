@@ -58,50 +58,52 @@ class RoomInitial extends AbstractState<Room> {
 
   @override
   List<Object> get props => [
-        statuses,
-        result,
-        error,
-        if (request != null) request,
-        if (id != null) id,
-        if (filterRequest != null) filterRequest!,
-        listener,
-        url,
-        token,
-        participant,
-        raiseHands,
-        loadingPermissions,
-        selectedParticipantId,
-      ];
+    statuses,
+    result,
+    error,
+    if (request != null) request,
+    if (id != null) id,
+    if (filterRequest != null) filterRequest!,
+    listener,
+    url,
+    token,
+    participant,
+    raiseHands,
+    loadingPermissions,
+    selectedParticipantId,
+  ];
 
   List<Participant> get speakers => participant.where((e) => !e.permissions.isSilence).toList();
 
   String get sharerId => participant.firstWhereOrNull((e) => e.userType.isSharer)?.identity ?? '';
 
-  RoomInitial copyWith(
-      {CubitStatuses? statuses,
-      Room? result,
-      String? error,
-      int? id,
-      String? request,
-      String? url,
-      String? token,
-      EventsListener<RoomEvent>? listener,
-      List<Participant>? participant,
-      Set<String>? raiseHands,
-      bool? loadingPermissions,
-      String? selectedParticipantId}) {
+  RoomInitial copyWith({
+    CubitStatuses? statuses,
+    Room? result,
+    String? error,
+    int? id,
+    String? request,
+    String? url,
+    String? token,
+    EventsListener<RoomEvent>? listener,
+    List<Participant>? participant,
+    Set<String>? raiseHands,
+    bool? loadingPermissions,
+    String? selectedParticipantId,
+  }) {
     return RoomInitial(
-        statuses: statuses ?? this.statuses,
-        result: result ?? this.result,
-        error: error ?? this.error,
-        id: id ?? this.id,
-        request: request ?? this.request,
-        url: url ?? this.url,
-        token: token ?? this.token,
-        listener: listener ?? this.listener,
-        participant: participant ?? this.participant,
-        raiseHands: raiseHands ?? this.raiseHands,
-        loadingPermissions: loadingPermissions ?? this.loadingPermissions,
-        selectedParticipantId: selectedParticipantId ?? this.selectedParticipantId);
+      statuses: statuses ?? this.statuses,
+      result: result ?? this.result,
+      error: error ?? this.error,
+      id: id ?? this.id,
+      request: request ?? this.request,
+      url: url ?? this.url,
+      token: token ?? this.token,
+      listener: listener ?? this.listener,
+      participant: participant ?? this.participant,
+      raiseHands: raiseHands ?? this.raiseHands,
+      loadingPermissions: loadingPermissions ?? this.loadingPermissions,
+      selectedParticipantId: selectedParticipantId ?? this.selectedParticipantId,
+    );
   }
 }

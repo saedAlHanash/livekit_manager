@@ -24,8 +24,8 @@ import 'package:http/http.dart';
 import 'package:lk_assistant/core/extensions/extensions.dart';
 import 'package:logger/logger.dart';
 
-import '../../strings/enum_manager.dart';
-import '../api_service.dart';
+import 'package:lk_assistant/core/strings/enum_manager.dart';
+import 'package:lk_assistant/core/api_manager/api_service.dart';
 
 void saedsaed() {
   var loggerObjectApi = Logger(
@@ -73,12 +73,7 @@ String coloring(String url, ApiType type) {
   }
 }
 
-void logRequest({
-  required String url,
-  Map<String, dynamic>? q,
-  String? additional,
-  required ApiType type,
-}) {
+void logRequest({required String url, Map<String, dynamic>? q, String? additional, required ApiType type}) {
   var msg = coloring(url, type);
 
   if (q != null) msg += '\n ${jsonEncode(q)}';

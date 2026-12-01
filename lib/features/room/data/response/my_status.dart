@@ -1,11 +1,5 @@
 class MyStatus {
-  MyStatus({
-    required this.room,
-    required this.identity,
-    required this.date,
-    required this.state,
-    required this.id,
-  });
+  MyStatus({required this.room, required this.identity, required this.date, required this.state, required this.id});
 
   final String room;
   final String identity;
@@ -24,12 +18,12 @@ class MyStatus {
   }
 
   Map<String, dynamic> toJson() => {
-        "room": room,
-        "identity": identity,
-        "date": date?.toIso8601String(),
-        "state": state?.toJson(),
-        "id": id,
-      };
+    "room": room,
+    "identity": identity,
+    "date": date?.toIso8601String(),
+    "state": state?.toJson(),
+    "id": id,
+  };
 }
 
 class State {
@@ -64,12 +58,12 @@ class State {
   }
 
   Map<String, dynamic> toJson() => {
-        "canSubscribe": canSubscribe,
-        "canPublishData": canPublishData,
-        "canPublish": canPublish,
-        "cameraMuted": cameraMuted,
-        "microphoneMuted": microphoneMuted,
-        "screenShareMuted": screenShareMuted,
-        "screenShareAudioMuted": screenShareAudioMuted,
-      };
+    "canSubscribe": canSubscribe,
+    "canPublishData": canPublishData,
+    "canPublish": canPublish,
+    "cameraMuted": cameraMuted,
+    "microphoneMuted": microphoneMuted,
+    "screenShareMuted": screenShareMuted,
+    "screenShareAudioMuted": screenShareAudioMuted,
+  };
 }

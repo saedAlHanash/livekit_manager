@@ -72,27 +72,18 @@ class _MyTextFormWidgetState extends State<MyTextFormWidget> {
     super.initState();
   }
 
-  Widget? get prefixIcon => widget.iconWidget == null
-      ? null
-      : ImageMultiType(
-          url: widget.iconWidget,
-          height: 24.0.dg,
-          width: 24.0.dg,
-        );
+  Widget? get prefixIcon =>
+      widget.iconWidget == null ? null : ImageMultiType(url: widget.iconWidget, height: 24.0.dg, width: 24.0.dg);
 
   Widget? get suffixIcon => (widget.obscureText ?? false)
       ? IconButton(
           splashRadius: 0.01,
           onPressed: () => setState(() => obscureText = !obscureText),
-          icon: Icon(obscureText ? Icons.visibility : Icons.visibility_off),
+          icon: ImageMultiType(url: obscureText ? Icons.visibility : Icons.visibility_off),
         )
       : widget.iconWidgetLift == null
-          ? null
-          : ImageMultiType(
-              url: widget.iconWidgetLift,
-              height: 24.0.dg,
-              width: 24.0.dg,
-            );
+      ? null
+      : ImageMultiType(url: widget.iconWidgetLift, height: 24.0.dg, width: 24.0.dg);
 
   Widget get title => widget.titleLabel.isBlank
       ? 0.0.verticalSpace
@@ -112,9 +103,7 @@ class _MyTextFormWidgetState extends State<MyTextFormWidget> {
       helperText: widget.helperText,
       label: widget.label.isBlank ? null : DrawableText(text: widget.label!),
       hintText: widget.hint,
-      hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: Colors.grey,
-          ),
+      hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey),
     );
   }
 
@@ -186,10 +175,7 @@ class MaxValueInputFormatter extends TextInputFormatter {
   MaxValueInputFormatter(this.max);
 
   @override
-  TextEditingValue formatEditUpdate(
-    TextEditingValue oldValue,
-    TextEditingValue newValue,
-  ) {
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
     final text = newValue.text;
 
     if (text.isEmpty) return newValue;

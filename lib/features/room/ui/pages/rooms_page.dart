@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/widgets/app_bar/app_bar_widget.dart';
-import '../../../../core/widgets/refresh_widget/refresh_widget.dart';
-import '../../../../generated/l10n.dart';
-import '../../bloc/rooms_cubit/rooms_cubit.dart';
-import '../widget/item_room.dart';
+import 'package:lk_assistant/core/widgets/app_bar/app_bar_widget.dart';
+import 'package:lk_assistant/core/widgets/refresh_widget/refresh_widget.dart';
+import 'package:lk_assistant/features/room/bloc/rooms_cubit/rooms_cubit.dart';
+import 'package:lk_assistant/features/room/ui/widgets/item_room.dart';
 
 class RoomsPage extends StatelessWidget {
   const RoomsPage({super.key});
@@ -34,4 +33,3 @@ class RoomsPage extends StatelessWidget {
     );
   }
 }
-

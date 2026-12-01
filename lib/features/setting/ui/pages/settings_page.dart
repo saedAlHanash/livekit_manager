@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/widgets/app_bar/app_bar_widget.dart';
-import '../../../../core/widgets/refresh_widget/refresh_widget.dart';
-import '../../../../generated/l10n.dart';
-import '../../bloc/settings_cubit/settings_cubit.dart';
-import '../widget/item_setting.dart';
+import 'package:lk_assistant/core/widgets/app_bar/app_bar_widget.dart';
+import 'package:lk_assistant/core/widgets/refresh_widget/refresh_widget.dart';
+import 'package:lk_assistant/features/setting/bloc/settings_cubit/settings_cubit.dart';
+import 'package:lk_assistant/features/setting/ui/widgets/item_setting.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -34,4 +33,3 @@ class SettingsPage extends StatelessWidget {
     );
   }
 }
-

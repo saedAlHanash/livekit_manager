@@ -8,12 +8,12 @@ import 'package:lk_assistant/features/setting/data/response/setting_response.dar
 import 'package:http/http.dart';
 import 'package:m_cubit/m_cubit.dart';
 
-import '../../../../core/error/error_manager.dart';
+import 'package:lk_assistant/core/error/error_manager.dart';
 
 part 'settings_state.dart';
 
 class SettingsCubit extends MCubit<SettingsInitial> {
-  SettingsCubit() : super(SettingsInitial.initial()) ;
+  SettingsCubit() : super(SettingsInitial.initial());
 
   @override
   String get nameCache => 'settings';
@@ -24,19 +24,15 @@ class SettingsCubit extends MCubit<SettingsInitial> {
   //region getData
 
   void getDataFromCache() => getFromCache(
-  fromJson: Setting.fromJson, 
-  state: state,   
-  onSuccess: (data) {
-          emit(state.copyWith(result: data));
-        },);
+    fromJson: Setting.fromJson,
+    state: state,
+    onSuccess: (data) {
+      emit(state.copyWith(result: data));
+    },
+  );
 
   Future<void> getData({bool newData = false}) async {
-    await getDataAbstract(
-      fromJson: Setting.fromJson,
-      state: state,
-      getDataApi: _getData,
-      newData: newData,
-    );
+    await getDataAbstract(fromJson: Setting.fromJson, state: state, getDataApi: _getData, newData: newData);
   }
 
   Future<Pair<List<Setting>?, String?>> _getData() async {
@@ -140,5 +136,3 @@ class SettingsCubit extends MCubit<SettingsInitial> {
     emit(state.copyWith(result: list));
   }
 }
-
-   

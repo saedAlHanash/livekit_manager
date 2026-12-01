@@ -1,13 +1,7 @@
-import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_multi_type/image_multi_type.dart';
 import 'package:livekit_client/livekit_client.dart';
-import 'package:lk_assistant/core/strings/app_color_manager.dart';
 
-import '../../generated/assets.dart';
-import '../../generated/l10n.dart';
-import '../app/app_widget.dart';
+import 'package:lk_assistant/generated/l10n.dart';
 
 enum ApiType { get, post, put, patch, delete }
 
@@ -56,7 +50,10 @@ enum MediaType {
   bool get isScreen => this == MediaType.screen;
 
   IconData get icon {
-    return switch (this) { MediaType.media => Icons.videocam, MediaType.screen => Icons.monitor };
+    return switch (this) {
+      MediaType.media => Icons.videocam,
+      MediaType.screen => Icons.monitor,
+    };
   }
 
   TrackSource get videoSourceType {
@@ -115,15 +112,13 @@ enum NotesMessages {
     };
   }
 
-  String get message {
-    switch (this) {
-      case NotesMessages.cannotHear:
-        return 'لا أسمع';
-      case NotesMessages.cannotSee:
-        return 'لا أرى الشاشة';
-      case NotesMessages.needHelp:
-        return 'أحتاج مساعدة';
-    }
+  /// Localized label shown in the UI. The payload sent to the managers is still [name].
+  String get label {
+    return switch (this) {
+      NotesMessages.cannotHear => S().noteCannotHear,
+      NotesMessages.cannotSee => S().noteCannotSee,
+      NotesMessages.needHelp => S().noteNeedHelp,
+    };
   }
 }
 
@@ -135,23 +130,23 @@ enum PermissionType {
   Map<String, dynamic> revokePermissions(Participant participant) {
     final Map<String, dynamic> map = switch (this) {
       PermissionType.speak => {
-          "canSubscribe": participant.permissions.canSubscribe,
-          "canPublish": false,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": participant.permissions.canSubscribe,
+        "canPublish": false,
+        //----------
+        "canPublishData": true,
+      },
       PermissionType.listen => {
-          "canSubscribe": false,
-          "canPublish": participant.permissions.canPublish,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": false,
+        "canPublish": participant.permissions.canPublish,
+        //----------
+        "canPublishData": true,
+      },
       PermissionType.both => {
-          "canSubscribe": false,
-          "canPublish": false,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": false,
+        "canPublish": false,
+        //----------
+        "canPublishData": true,
+      },
     };
     return map..addAll({'identity': participant.identity});
   }
@@ -159,23 +154,23 @@ enum PermissionType {
   Map<String, dynamic> grantPermissions(Participant participant) {
     final Map<String, dynamic> map = switch (this) {
       PermissionType.speak => {
-          "canSubscribe": participant.permissions.canSubscribe,
-          "canPublish": true,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": participant.permissions.canSubscribe,
+        "canPublish": true,
+        //----------
+        "canPublishData": true,
+      },
       PermissionType.listen => {
-          "canSubscribe": true,
-          "canPublish": participant.permissions.canPublish,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": true,
+        "canPublish": participant.permissions.canPublish,
+        //----------
+        "canPublishData": true,
+      },
       PermissionType.both => {
-          "canSubscribe": true,
-          "canPublish": true,
-          //----------
-          "canPublishData": true,
-        },
+        "canSubscribe": true,
+        "canPublish": true,
+        //----------
+        "canPublishData": true,
+      },
     };
     return map..addAll({'identity': participant.identity});
   }

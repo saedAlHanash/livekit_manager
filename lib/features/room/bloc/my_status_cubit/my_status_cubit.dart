@@ -7,10 +7,10 @@ import 'package:lk_assistant/core/error/error_manager.dart';
 import 'package:lk_assistant/core/extensions/extensions.dart';
 import 'package:lk_assistant/features/room/bloc/room_cubit/room_cubit.dart';
 
-import '../../../../core/api_manager/api_service.dart';
-import '../../../../core/app/app_widget.dart';
-import '../../../../core/strings/enum_manager.dart';
-import '../../data/response/my_status.dart';
+import 'package:lk_assistant/core/api_manager/api_service.dart';
+import 'package:lk_assistant/core/app/app_widget.dart';
+import 'package:lk_assistant/core/strings/enum_manager.dart';
+import 'package:lk_assistant/features/room/data/response/my_status.dart';
 
 part 'my_status_state.dart';
 
@@ -25,21 +25,13 @@ class MyStatusCubit extends MCubit<MyStatusInitial> {
     final response = await APIService().callApi(
       url: PostUrl.getLatestState,
       type: ApiType.post,
-      body: {
-        "room": ctx?.read<RoomCubit>().state.result.name,
-        "identity": identity,
-      },
+      body: {"room": ctx?.read<RoomCubit>().state.result.name, "identity": identity},
     );
     if (response.statusCode.success) {
       final data = MyStatus.fromJson(json.decode(response.body));
       emit(state.copyWith(statuses: CubitStatuses.done, result: data));
     } else {
-      emit(
-        state.copyWith(
-          statuses: CubitStatuses.error,
-          error: ErrorManager.getApiError(response),
-        ),
-      );
+      emit(state.copyWith(statuses: CubitStatuses.error, error: ErrorManager.getApiError(response)));
     }
   }
 }

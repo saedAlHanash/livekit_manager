@@ -8,12 +8,12 @@ import 'package:lk_assistant/features/room/data/response/room_response.dart';
 import 'package:http/http.dart';
 import 'package:m_cubit/m_cubit.dart';
 
-import '../../../../core/error/error_manager.dart';
+import 'package:lk_assistant/core/error/error_manager.dart';
 
 part 'rooms_state.dart';
 
 class RoomsCubit extends MCubit<RoomsInitial> {
-  RoomsCubit() : super(RoomsInitial.initial()) ;
+  RoomsCubit() : super(RoomsInitial.initial());
 
   @override
   String get nameCache => 'rooms';
@@ -24,19 +24,15 @@ class RoomsCubit extends MCubit<RoomsInitial> {
   //region getData
 
   void getDataFromCache() => getFromCache(
-  fromJson: Room.fromJson, 
-  state: state,   
-  onSuccess: (data) {
-          emit(state.copyWith(result: data));
-        },);
+    fromJson: Room.fromJson,
+    state: state,
+    onSuccess: (data) {
+      emit(state.copyWith(result: data));
+    },
+  );
 
   Future<void> getData({bool newData = false}) async {
-    await getDataAbstract(
-      fromJson: Room.fromJson,
-      state: state,
-      getDataApi: _getData,
-      newData: newData,
-    );
+    await getDataAbstract(fromJson: Room.fromJson, state: state, getDataApi: _getData, newData: newData);
   }
 
   Future<Pair<List<Room>?, String?>> _getData() async {
@@ -140,5 +136,3 @@ class RoomsCubit extends MCubit<RoomsInitial> {
     emit(state.copyWith(result: list));
   }
 }
-
-   

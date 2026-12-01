@@ -7,10 +7,10 @@ import 'package:lk_assistant/core/extensions/extensions.dart';
 import 'package:logger/logger.dart';
 import 'package:m_cubit/util.dart';
 
-import '../strings/enum_manager.dart';
-import '../util/shared_preferences.dart';
-import 'helpers_api/helper_api_service.dart';
-import 'helpers_api/log_api.dart';
+import 'package:lk_assistant/core/strings/enum_manager.dart';
+import 'package:lk_assistant/core/util/shared_preferences.dart';
+import 'package:lk_assistant/core/api_manager/helpers_api/helper_api_service.dart';
+import 'package:lk_assistant/core/api_manager/helpers_api/log_api.dart';
 
 var loggerObject = Logger(
   printer: PrettyPrinter(
@@ -146,9 +146,9 @@ class APIService {
     request.fields.addAll(fixFields(fields));
 
     final stream = await request.send().timeout(
-          const Duration(seconds: 40),
-          onTimeout: () => http.StreamedResponse(Stream.value([]), 481),
-        );
+      const Duration(seconds: 40),
+      onTimeout: () => http.StreamedResponse(Stream.value([]), 481),
+    );
 
     final response = await http.Response.fromStream(stream);
 

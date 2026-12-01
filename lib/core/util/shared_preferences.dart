@@ -1,9 +1,8 @@
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../strings/enum_manager.dart';
+import 'package:lk_assistant/core/strings/enum_manager.dart';
 
 class AppSharedPreference {
   static late SharedPreferences prefs;
@@ -26,13 +25,30 @@ class AppSharedPreference {
 
   //endregion
 
+  //region Safe reads
+  // On web, localStorage is shared by every app served from the same origin (e.g. localhost:<port>),
+  // so a key like 'themeMode' may hold another type written by a different project.
+  // A typed getter on the wrong type throws and blanks the app at startup, so read defensively.
+
+  static String? _getString(String key) {
+    final value = prefs.get(key);
+    return value is String ? value : null;
+  }
+
+  static int? _getInt(String key) {
+    final value = prefs.get(key);
+    return value is int ? value : null;
+  }
+
+  //endregion
+
   //region Token
   static Future<void> cashToken(String? token) async {
     if (token == null) return;
     await prefs.setString(_token, token);
   }
 
-  static String get getToken => prefs.getString(_token) ?? '';
+  static String get getToken => _getString(_token) ?? '';
 
   //endregion
 
@@ -41,7 +57,10 @@ class AppSharedPreference {
     await prefs.setInt(_screenType, type.index);
   }
 
-  static StartPage get getStartPage => StartPage.values[prefs.getInt(_screenType) ?? 0];
+  static StartPage get getStartPage {
+    final index = _getInt(_screenType) ?? 0;
+    return (index >= 0 && index < StartPage.values.length) ? StartPage.values[index] : StartPage.values.first;
+  }
 
   //endregion
 
@@ -50,7 +69,7 @@ class AppSharedPreference {
     await prefs.setString(_lang, langCode);
   }
 
-  static String get getLocal => prefs.getString(_lang) ?? 'ar';
+  static String get getLocal => _getString(_lang) ?? 'ar';
 
   //endregion
 
@@ -62,8 +81,8 @@ class AppSharedPreference {
 
   static ThemeMode get getThemeMode {
     // return ThemeMode.dark;
-    final index = prefs.getInt(_keyThemeMode);
-    if (index == null) return ThemeMode.system;
+    final index = _getInt(_keyThemeMode);
+    if (index == null || index < 0 || index >= ThemeMode.values.length) return ThemeMode.system;
     return ThemeMode.values[index];
   }
 
@@ -75,7 +94,7 @@ class AppSharedPreference {
     await prefs.setString(_resendTime, d.toIso8601String());
   }
 
-  static DateTime get getResendDateTime => DateTime.tryParse(prefs.getString(_resendTime) ?? '') ?? DateTime.now();
+  static DateTime get getResendDateTime => DateTime.tryParse(_getString(_resendTime) ?? '') ?? DateTime.now();
 
   //endregion
 
@@ -83,5 +102,5 @@ class AppSharedPreference {
   static Future<void> clear() async => await prefs.clear();
 
   static Future<void> logout() async => await clear();
-//endregion
+  //endregion
 }

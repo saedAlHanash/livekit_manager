@@ -1,9 +1,8 @@
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_multi_type/image_multi_type.dart';
 
-import '../strings/app_color_manager.dart';
+import 'package:lk_assistant/core/strings/app_color_manager.dart';
 
 class MyButton extends StatelessWidget {
   const MyButton({
@@ -37,7 +36,8 @@ class MyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final child = this.child ??
+    final child =
+        this.child ??
         DrawableText(
           text: text,
           color: textColor ?? AppColorManager.white,
@@ -64,18 +64,14 @@ class MyButton extends StatelessWidget {
           surfaceTintColor: WidgetStatePropertyAll(color),
           backgroundColor: WidgetStatePropertyAll(color?.withValues(alpha: enable ? 1 : 0.3)),
           padding: const WidgetStatePropertyAll(EdgeInsets.zero),
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0.r),
-            ),
-          ),
+          shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0.r))),
           alignment: Alignment.center,
         ),
         onPressed: loading
             ? null
             : !(enable ?? true)
-                ? null
-                : onTap,
+            ? null
+            : onTap,
         child: child,
       ),
     );

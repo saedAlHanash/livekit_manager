@@ -1,26 +1,17 @@
-import '../response/home_response.dart';
+import 'package:lk_assistant/features/home/data/response/home_response.dart';
 
 class CreateHomeRequest {
-  CreateHomeRequest({
-    required this.id,
-  });
+  CreateHomeRequest({required this.id});
 
   final String id;
 
   factory CreateHomeRequest.fromJson(Map<String, dynamic> json) {
-    return CreateHomeRequest(
-      id: json["id"] ?? "",
-    );
+    return CreateHomeRequest(id: json["id"] ?? "");
   }
 
   factory CreateHomeRequest.fromHome(Home home) {
-    return CreateHomeRequest(
-      id: home.id.toString(),
-    );
+    return CreateHomeRequest(id: home.id.toString());
   }
 
-  Map<String, dynamic> toJson() => {
-        "id": id,
-      };
+  Map<String, dynamic> toJson() => {"id": id};
 }
-

@@ -13,10 +13,7 @@ class HomesInitial extends AbstractState<List<Home>> {
   });
 
   factory HomesInitial.initial() {
-    return  HomesInitial(
-      result: [],
-      createUpdateRequest: CreateHomeRequest.fromJson({}),
-    );
+    return HomesInitial(result: [], createUpdateRequest: CreateHomeRequest.fromJson({}));
   }
 
   CreateHomeRequest get cRequest => createUpdateRequest;
@@ -25,15 +22,15 @@ class HomesInitial extends AbstractState<List<Home>> {
 
   @override
   List<Object> get props => [
-        statuses,
-        result,
-        error,
-        cubitCrud,
-        if (id != null) id,
-        if (request != null) request,
-        if (filterRequest != null) filterRequest!,
-        if (createUpdateRequest != null) createUpdateRequest!,
-      ];
+    statuses,
+    result,
+    error,
+    cubitCrud,
+    if (id != null) id,
+    if (request != null) request,
+    if (filterRequest != null) filterRequest!,
+    if (createUpdateRequest != null) createUpdateRequest!,
+  ];
 
   HomesInitial copyWith({
     CubitStatuses? statuses,
@@ -57,4 +54,3 @@ class HomesInitial extends AbstractState<List<Home>> {
     );
   }
 }
-

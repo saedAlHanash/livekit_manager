@@ -1,14 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/app/app_widget.dart';
-import '../../bloc/room_cubit/room_cubit.dart';
+import 'package:lk_assistant/core/app/app_widget.dart';
+import 'package:lk_assistant/features/room/bloc/room_cubit/room_cubit.dart';
 
 class UpdateParticipantRequest {
-  UpdateParticipantRequest({
-    required this.identity,
-    this.metadata,
-    this.permission,
-  });
+  UpdateParticipantRequest({required this.identity, this.metadata, this.permission});
 
   String identity;
   String? metadata;
@@ -23,19 +19,15 @@ class UpdateParticipantRequest {
   }
 
   Map<String, dynamic> toJson() => {
-        "room": ctx?.read<RoomCubit>().state.result.name ?? '',
-        "identity": identity,
-        "metadata": metadata,
-        // "permission": permission?.toJson(),
-      };
+    "room": ctx?.read<RoomCubit>().state.result.name ?? '',
+    "identity": identity,
+    "metadata": metadata,
+    // "permission": permission?.toJson(),
+  };
 }
 
 class Permission {
-  Permission({
-    this.canSubscribe = true,
-    this.canPublish = true,
-    this.canPublishData = true,
-  });
+  Permission({this.canSubscribe = true, this.canPublish = true, this.canPublishData = true});
 
   bool canSubscribe;
   bool canPublish;
@@ -50,8 +42,8 @@ class Permission {
   }
 
   Map<String, dynamic> toJson() => {
-        "can_subscribe": canSubscribe,
-        "can_publish": canPublish,
-        "can_publish_data": canPublishData,
-      };
+    "can_subscribe": canSubscribe,
+    "can_publish": canPublish,
+    "can_publish_data": canPublishData,
+  };
 }

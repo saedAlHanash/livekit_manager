@@ -8,17 +8,17 @@ import 'package:go_router/go_router.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 import 'package:lk_assistant/core/strings/enum_manager.dart';
 
-import '../../generated/l10n.dart';
-import '../app/app_widget.dart';
-import '../strings/app_color_manager.dart';
-import '../widgets/my_button.dart';
-import '../widgets/snake_bar_widget.dart';
+import 'package:lk_assistant/generated/l10n.dart';
+import 'package:lk_assistant/core/app/app_widget.dart';
+import 'package:lk_assistant/core/strings/app_color_manager.dart';
+import 'package:lk_assistant/core/widgets/my_button.dart';
+import 'package:lk_assistant/core/widgets/snake_bar_widget.dart';
 
 class NoteMessage {
   static void showSuccessSnackBar({required String message, required BuildContext context}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message, style: const TextStyle(color: Colors.white)),
+        content: DrawableText(text: message, color: Colors.white),
         backgroundColor: Colors.green,
       ),
     );
@@ -55,18 +55,12 @@ class NoteMessage {
       context: ctx!,
       isDismissible: isDismissible,
       backgroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(12))),
       isScrollControlled: true,
       builder: (cx) {
         return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(cx).viewInsets.bottom,
-          ),
-          child: SingleChildScrollView(
-            child: child,
-          ),
+          padding: EdgeInsets.only(bottom: MediaQuery.of(cx).viewInsets.bottom),
+          child: SingleChildScrollView(child: child),
         );
       },
     );
@@ -89,16 +83,10 @@ class NoteMessage {
       context: ctx!,
       isScrollControlled: true,
       backgroundColor: Colors.grey[900],
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       builder: (context) => DraggableScrollableSheet(
         builder: (context, scrollController) {
-          return ListView(
-            padding: const EdgeInsets.all(16.0),
-            controller: scrollController,
-            children: children,
-          );
+          return ListView(padding: const EdgeInsets.all(16.0), controller: scrollController, children: children);
         },
       ),
     );
@@ -148,10 +136,7 @@ class NoteMessage {
     return (result ?? false);
   }
 
-  static Future<bool> showErrorDialog({
-    required String text,
-    bool tryAgne = true,
-  }) async {
+  static Future<bool> showErrorDialog({required String text, bool tryAgne = true}) async {
     // show the dialog
     final result = await showDialog(
       context: ctx!,
@@ -237,10 +222,7 @@ class NoteMessage {
     );
   }
 
-  static Future<bool> showMyDialog({
-    required Widget child,
-    Function(dynamic val)? onCancel,
-  }) async {
+  static Future<bool> showMyDialog({required Widget child, Function(dynamic val)? onCancel}) async {
     final result = await showDialog(
       context: ctx!,
       barrierColor: Colors.black.withAlpha(76), // بدل withValues
@@ -253,11 +235,7 @@ class NoteMessage {
             insetPadding: const EdgeInsets.all(0).r,
             elevation: 10.0,
             clipBehavior: Clip.hardEdge,
-            child: Stack(
-              children: [
-                child,
-              ],
-            ),
+            child: Stack(children: [child]),
           ),
         );
       },
@@ -266,9 +244,7 @@ class NoteMessage {
     return (result ?? false);
   }
 
-  static Future<void> showAwesomeError({
-    required String message,
-  }) async {
+  static Future<void> showAwesomeError({required String message}) async {
     await AwesomeDialog(
       context: ctx!,
       dialogType: DialogType.error,
@@ -319,18 +295,11 @@ class NoteMessage {
                   width: 1.0.sw,
                   padding: const EdgeInsets.all(15.0).r,
                   clipBehavior: Clip.hardEdge,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.vertical(top: Radius.circular(20.0.r)),
-                  ),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.vertical(top: Radius.circular(20.0.r))),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (image != null)
-                        ImageMultiType(
-                          url: image,
-                          height: 60.0.r,
-                          width: 60.0.r,
-                        ),
+                      if (image != null) ImageMultiType(url: image, height: 60.0.r, width: 60.0.r),
                       20.0.verticalSpace,
                       DrawableText(
                         text: text,
@@ -357,10 +326,7 @@ class NoteMessage {
                       ),
                       15.0.horizontalSpace,
                       Expanded(
-                        child: MyButton(
-                          onTap: () => context.pop(false),
-                          text: 'No',
-                        ),
+                        child: MyButton(onTap: () => context.pop(false), text: 'No'),
                       ),
                     ],
                   ),

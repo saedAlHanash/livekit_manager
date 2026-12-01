@@ -17,23 +17,14 @@ class UserCubit extends MCubit<UserInitial> {
   @override
   String get filter => state.filter;
 
-  Future<void> getData({bool newData = false,  String? userId}) async {
+  Future<void> getData({bool newData = false, String? userId}) async {
     emit(state.copyWith(request: userId));
 
-    await getDataAbstract(
-      fromJson: User.fromJson,
-      state: state,
-      getDataApi: _getData,
-      newData: newData,
-    );
+    await getDataAbstract(fromJson: User.fromJson, state: state, getDataApi: _getData, newData: newData);
   }
 
   Future<Pair<User?, String?>> _getData() async {
-    final response = await APIService().callApi(
-      type: ApiType.get,
-      url: GetUrl.user,
-      query: {'Id': state.request},
-    );
+    final response = await APIService().callApi(type: ApiType.get, url: GetUrl.user, query: {'Id': state.request});
 
     if (response.statusCode.success) {
       return Pair(User.fromJson(response.jsonBody), null);
@@ -48,4 +39,3 @@ class UserCubit extends MCubit<UserInitial> {
     emit(state.copyWith(result: user));
   }
 }
- 

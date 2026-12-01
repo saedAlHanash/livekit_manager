@@ -8,12 +8,12 @@ import 'package:lk_assistant/features/home/data/response/home_response.dart';
 import 'package:http/http.dart';
 import 'package:m_cubit/m_cubit.dart';
 
-import '../../../../core/error/error_manager.dart';
+import 'package:lk_assistant/core/error/error_manager.dart';
 
 part 'homes_state.dart';
 
 class HomesCubit extends MCubit<HomesInitial> {
-  HomesCubit() : super(HomesInitial.initial()) ;
+  HomesCubit() : super(HomesInitial.initial());
 
   @override
   String get nameCache => 'homes';
@@ -24,19 +24,15 @@ class HomesCubit extends MCubit<HomesInitial> {
   //region getData
 
   void getDataFromCache() => getFromCache(
-  fromJson: Home.fromJson, 
-  state: state,   
-  onSuccess: (data) {
-          emit(state.copyWith(result: data));
-        },);
+    fromJson: Home.fromJson,
+    state: state,
+    onSuccess: (data) {
+      emit(state.copyWith(result: data));
+    },
+  );
 
   Future<void> getData({bool newData = false}) async {
-    await getDataAbstract(
-      fromJson: Home.fromJson,
-      state: state,
-      getDataApi: _getData,
-      newData: newData,
-    );
+    await getDataAbstract(fromJson: Home.fromJson, state: state, getDataApi: _getData, newData: newData);
   }
 
   Future<Pair<List<Home>?, String?>> _getData() async {
@@ -140,5 +136,3 @@ class HomesCubit extends MCubit<HomesInitial> {
     emit(state.copyWith(result: list));
   }
 }
-
-   

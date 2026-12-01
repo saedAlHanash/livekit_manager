@@ -13,10 +13,7 @@ class RoomsInitial extends AbstractState<List<Room>> {
   });
 
   factory RoomsInitial.initial() {
-    return  RoomsInitial(
-      result: [],
-      createUpdateRequest: CreateRoomRequest.fromJson({}),
-    );
+    return RoomsInitial(result: [], createUpdateRequest: CreateRoomRequest.fromJson({}));
   }
 
   CreateRoomRequest get cRequest => createUpdateRequest;
@@ -25,15 +22,15 @@ class RoomsInitial extends AbstractState<List<Room>> {
 
   @override
   List<Object> get props => [
-        statuses,
-        result,
-        error,
-        cubitCrud,
-        if (id != null) id,
-        if (request != null) request,
-        if (filterRequest != null) filterRequest!,
-        if (createUpdateRequest != null) createUpdateRequest!,
-      ];
+    statuses,
+    result,
+    error,
+    cubitCrud,
+    if (id != null) id,
+    if (request != null) request,
+    if (filterRequest != null) filterRequest!,
+    if (createUpdateRequest != null) createUpdateRequest!,
+  ];
 
   RoomsInitial copyWith({
     CubitStatuses? statuses,
@@ -57,4 +54,3 @@ class RoomsInitial extends AbstractState<List<Room>> {
     );
   }
 }
-

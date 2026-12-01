@@ -17,23 +17,14 @@ class SettingCubit extends MCubit<SettingInitial> {
   @override
   String get filter => state.filter;
 
-  Future<void> getData({bool newData = false,  String? settingId}) async {
+  Future<void> getData({bool newData = false, String? settingId}) async {
     emit(state.copyWith(request: settingId));
 
-    await getDataAbstract(
-      fromJson: Setting.fromJson,
-      state: state,
-      getDataApi: _getData,
-      newData: newData,
-    );
+    await getDataAbstract(fromJson: Setting.fromJson, state: state, getDataApi: _getData, newData: newData);
   }
 
   Future<Pair<Setting?, String?>> _getData() async {
-    final response = await APIService().callApi(
-      type: ApiType.get,
-      url: GetUrl.setting,
-      query: {'Id': state.request},
-    );
+    final response = await APIService().callApi(type: ApiType.get, url: GetUrl.setting, query: {'Id': state.request});
 
     if (response.statusCode.success) {
       return Pair(Setting.fromJson(response.jsonBody), null);
@@ -48,4 +39,3 @@ class SettingCubit extends MCubit<SettingInitial> {
     emit(state.copyWith(result: setting));
   }
 }
- 

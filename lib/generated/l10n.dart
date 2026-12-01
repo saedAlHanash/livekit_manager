@@ -28,7 +28,9 @@ class S {
   static const AppLocalizationDelegate delegate = AppLocalizationDelegate();
 
   static Future<S> load(Locale locale) {
-    final name = (locale.countryCode?.isEmpty ?? false) ? locale.languageCode : locale.toString();
+    final name = (locale.countryCode?.isEmpty ?? false)
+        ? locale.languageCode
+        : locale.toString();
     final localeName = Intl.canonicalizedLocale(name);
     return initializeMessages(localeName).then((_) {
       Intl.defaultLocale = localeName;
@@ -4691,6 +4693,576 @@ class S {
   String get join {
     return Intl.message('Join', name: 'join', desc: '', args: []);
   }
+
+  /// `Audiences`
+  String get audiences {
+    return Intl.message('Audiences', name: 'audiences', desc: '', args: []);
+  }
+
+  /// `Speakers`
+  String get speakers {
+    return Intl.message('Speakers', name: 'speakers', desc: '', args: []);
+  }
+
+  /// `Mute`
+  String get mute {
+    return Intl.message('Mute', name: 'mute', desc: '', args: []);
+  }
+
+  /// `Allow to Speak`
+  String get allowToSpeak {
+    return Intl.message(
+      'Allow to Speak',
+      name: 'allowToSpeak',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Disconnect`
+  String get disconnect {
+    return Intl.message('Disconnect', name: 'disconnect', desc: '', args: []);
+  }
+
+  /// `Disconnect and Ban`
+  String get disconnectAndBan {
+    return Intl.message(
+      'Disconnect and Ban',
+      name: 'disconnectAndBan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resume User`
+  String get resumeUser {
+    return Intl.message('Resume User', name: 'resumeUser', desc: '', args: []);
+  }
+
+  /// `Suspend User`
+  String get suspendUser {
+    return Intl.message(
+      'Suspend User',
+      name: 'suspendUser',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stop camera`
+  String get stopCamera {
+    return Intl.message('Stop camera', name: 'stopCamera', desc: '', args: []);
+  }
+
+  /// `Stop share screen`
+  String get stopShareScreen {
+    return Intl.message(
+      'Stop share screen',
+      name: 'stopShareScreen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Speech`
+  String get speech {
+    return Intl.message('Speech', name: 'speech', desc: '', args: []);
+  }
+
+  /// `Silence`
+  String get silence {
+    return Intl.message('Silence', name: 'silence', desc: '', args: []);
+  }
+
+  /// `See and hear`
+  String get seeAndHear {
+    return Intl.message('See and hear', name: 'seeAndHear', desc: '', args: []);
+  }
+
+  /// `Deaf-blinding`
+  String get deafblinding {
+    return Intl.message(
+      'Deaf-blinding',
+      name: 'deafblinding',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Make main view`
+  String get makeMainView {
+    return Intl.message(
+      'Make main view',
+      name: 'makeMainView',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `requested permission`
+  String get requestedPermission {
+    return Intl.message(
+      'requested permission',
+      name: 'requestedPermission',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wants to join or get permission`
+  String get wantsToJoinOrGetPermission {
+    return Intl.message(
+      'Wants to join or get permission',
+      name: 'wantsToJoinOrGetPermission',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `requested to leave the session`
+  String get requestedToLeaveTheSession {
+    return Intl.message(
+      'requested to leave the session',
+      name: 'requestedToLeaveTheSession',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Suspend All`
+  String get suspendAll {
+    return Intl.message('Suspend All', name: 'suspendAll', desc: '', args: []);
+  }
+
+  /// `Group message`
+  String get groupMessage {
+    return Intl.message(
+      'Group message',
+      name: 'groupMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write a message to the group`
+  String get writeMessageToGroup {
+    return Intl.message(
+      'Write a message to the group',
+      name: 'writeMessageToGroup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Message`
+  String get message {
+    return Intl.message('Message', name: 'message', desc: '', args: []);
+  }
+
+  /// `Rejoin`
+  String get rejoin {
+    return Intl.message('Rejoin', name: 'rejoin', desc: '', args: []);
+  }
+
+  /// `Connection lost, reconnecting…`
+  String get reconnecting {
+    return Intl.message(
+      'Connection lost, reconnecting…',
+      name: 'reconnecting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You left the session or the connection was lost`
+  String get sessionDisconnected {
+    return Intl.message(
+      'You left the session or the connection was lost',
+      name: 'sessionDisconnected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to disconnect?`
+  String get disconnectConfirmMessage {
+    return Intl.message(
+      'Are you sure you want to disconnect?',
+      name: 'disconnectConfirmMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Managers`
+  String get managers {
+    return Intl.message('Managers', name: 'managers', desc: '', args: []);
+  }
+
+  /// `No participants`
+  String get noParticipants {
+    return Intl.message(
+      'No participants',
+      name: 'noParticipants',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select a participant to show here`
+  String get selectParticipantToView {
+    return Intl.message(
+      'Select a participant to show here',
+      name: 'selectParticipantToView',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live session`
+  String get liveSession {
+    return Intl.message(
+      'Live session',
+      name: 'liveSession',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} participants`
+  String participantsCount(Object count) {
+    return Intl.message(
+      '$count participants',
+      name: 'participantsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Microphone on`
+  String get micOn {
+    return Intl.message('Microphone on', name: 'micOn', desc: '', args: []);
+  }
+
+  /// `Microphone off`
+  String get micOff {
+    return Intl.message('Microphone off', name: 'micOff', desc: '', args: []);
+  }
+
+  /// `Camera on`
+  String get cameraOn {
+    return Intl.message('Camera on', name: 'cameraOn', desc: '', args: []);
+  }
+
+  /// `Camera off`
+  String get cameraOff {
+    return Intl.message('Camera off', name: 'cameraOff', desc: '', args: []);
+  }
+
+  /// `Sharing screen`
+  String get sharingScreen {
+    return Intl.message(
+      'Sharing screen',
+      name: 'sharingScreen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Disconnect {name} from the session?`
+  String confirmKickMessage(Object name) {
+    return Intl.message(
+      'Disconnect $name from the session?',
+      name: 'confirmKickMessage',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Disconnect {name} and ban them from rejoining?`
+  String confirmBanMessage(Object name) {
+    return Intl.message(
+      'Disconnect $name and ban them from rejoining?',
+      name: 'confirmBanMessage',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Suspend all participants? They won't be able to speak or hear until resumed.`
+  String get confirmSuspendAllMessage {
+    return Intl.message(
+      'Suspend all participants? They won\'t be able to speak or hear until resumed.',
+      name: 'confirmSuspendAllMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Done`
+  String get actionDone {
+    return Intl.message('Done', name: 'actionDone', desc: '', args: []);
+  }
+
+  /// `Couldn't complete the action, try again`
+  String get actionFailed {
+    return Intl.message(
+      'Couldn\'t complete the action, try again',
+      name: 'actionFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Session management`
+  String get managerConsole {
+    return Intl.message(
+      'Session management',
+      name: 'managerConsole',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ready to join the session`
+  String get readyToJoin {
+    return Intl.message(
+      'Ready to join the session',
+      name: 'readyToJoin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connecting to the session…`
+  String get connectingNow {
+    return Intl.message(
+      'Connecting to the session…',
+      name: 'connectingNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't connect to the session. Try again, and if it keeps failing, reopen the session from the platform.`
+  String get connectFailed {
+    return Intl.message(
+      'Couldn\'t connect to the session. Try again, and if it keeps failing, reopen the session from the platform.',
+      name: 'connectFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The link has no session token, so you can't join. Open the session again from the platform.`
+  String get missingSessionToken {
+    return Intl.message(
+      'The link has no session token, so you can\'t join. Open the session again from the platform.',
+      name: 'missingSessionToken',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Server: {host}`
+  String serverLabel(Object host) {
+    return Intl.message(
+      'Server: $host',
+      name: 'serverLabel',
+      desc: '',
+      args: [host],
+    );
+  }
+
+  /// `Session code`
+  String get sessionCode {
+    return Intl.message(
+      'Session code',
+      name: 'sessionCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the session code to join`
+  String get enterSessionCode {
+    return Intl.message(
+      'Enter the session code to join',
+      name: 'enterSessionCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This session code isn't valid. Check it and try again.`
+  String get invalidSessionCode {
+    return Intl.message(
+      'This session code isn\'t valid. Check it and try again.',
+      name: 'invalidSessionCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for the presentation to start`
+  String get waitingForPresentation {
+    return Intl.message(
+      'Waiting for the presentation to start',
+      name: 'waitingForPresentation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Request to speak`
+  String get requestToSpeak {
+    return Intl.message(
+      'Request to speak',
+      name: 'requestToSpeak',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for approval…`
+  String get waitingForApproval {
+    return Intl.message(
+      'Waiting for approval…',
+      name: 'waitingForApproval',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on microphone`
+  String get turnOnMic {
+    return Intl.message(
+      'Turn on microphone',
+      name: 'turnOnMic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn off microphone`
+  String get turnOffMic {
+    return Intl.message(
+      'Turn off microphone',
+      name: 'turnOffMic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on camera`
+  String get turnOnCamera {
+    return Intl.message(
+      'Turn on camera',
+      name: 'turnOnCamera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn off camera`
+  String get turnOffCamera {
+    return Intl.message(
+      'Turn off camera',
+      name: 'turnOffCamera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share screen`
+  String get shareScreen {
+    return Intl.message(
+      'Share screen',
+      name: 'shareScreen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Focus view`
+  String get fullScreen {
+    return Intl.message('Focus view', name: 'fullScreen', desc: '', args: []);
+  }
+
+  /// `Show participants`
+  String get exitFullScreen {
+    return Intl.message(
+      'Show participants',
+      name: 'exitFullScreen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send a note to the moderator`
+  String get sendNote {
+    return Intl.message(
+      'Send a note to the moderator',
+      name: 'sendNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Note sent to the moderator`
+  String get noteSent {
+    return Intl.message(
+      'Note sent to the moderator',
+      name: 'noteSent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I can't hear`
+  String get noteCannotHear {
+    return Intl.message(
+      'I can\'t hear',
+      name: 'noteCannotHear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I can't see the screen`
+  String get noteCannotSee {
+    return Intl.message(
+      'I can\'t see the screen',
+      name: 'noteCannotSee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I need help`
+  String get noteNeedHelp {
+    return Intl.message(
+      'I need help',
+      name: 'noteNeedHelp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Screen sharing is not supported on mobile browsers`
+  String get screenShareNotSupported {
+    return Intl.message(
+      'Screen sharing is not supported on mobile browsers',
+      name: 'screenShareNotSupported',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Leave`
+  String get leave {
+    return Intl.message('Leave', name: 'leave', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
@@ -4705,10 +5277,8 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
 
   @override
   bool isSupported(Locale locale) => _isSupported(locale);
-
   @override
   Future<S> load(Locale locale) => S.load(locale);
-
   @override
   bool shouldReload(AppLocalizationDelegate old) => false;
 

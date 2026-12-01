@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/widgets/app_bar/app_bar_widget.dart';
-import '../../../../core/widgets/refresh_widget/refresh_widget.dart';
+import 'package:lk_assistant/core/widgets/app_bar/app_bar_widget.dart';
+import 'package:lk_assistant/core/widgets/refresh_widget/refresh_widget.dart';
 
-import '../../bloc/setting_cubit/setting_cubit.dart';
+import 'package:lk_assistant/features/setting/bloc/setting_cubit/setting_cubit.dart';
 
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});
@@ -13,10 +13,7 @@ class SettingPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocListener(
       listeners: [
-        BlocListener<SettingCubit, SettingInitial>(
-          listenWhen: (p, c) => c.done,
-          listener: (context, state) {},
-        ),
+        BlocListener<SettingCubit, SettingInitial>(listenWhen: (p, c) => c.done, listener: (context, state) {}),
       ],
       child: Scaffold(
         appBar: AppBarWidget(),
@@ -27,10 +24,7 @@ class SettingPage extends StatelessWidget {
               onRefresh: () {
                 context.read<SettingCubit>().getData(newData: true);
               },
-              child: ListView(
-                shrinkWrap: true,
-                children: [],
-              ),
+              child: ListView(shrinkWrap: true, children: []),
             );
           },
         ),
@@ -38,5 +32,3 @@ class SettingPage extends StatelessWidget {
     );
   }
 }
-
-
