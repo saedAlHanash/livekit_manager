@@ -460,7 +460,7 @@ class _SharedWhiteboardWidgetState extends State<SharedWhiteboardWidget> {
                                     final result = await FilePicker.pickFiles(
                                       type: FileType.custom,
                                       allowedExtensions: ['jpg', 'jpeg', 'png', 'webp'],
-                                      allowMultiple: false,
+                                      // allowMultiple: false,
                                     );
                                     if (result != null && result.files.first.bytes != null) {
                                       final file = result.files.first;
