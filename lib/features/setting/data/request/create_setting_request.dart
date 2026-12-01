@@ -1,4 +1,4 @@
-import '../response/setting_response.dart';
+import 'package:livekit_manager/features/setting/data/response/setting_response.dart';
 
 class CreateSettingRequest {
   CreateSettingRequest({
@@ -20,7 +20,6 @@ class CreateSettingRequest {
   }
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-      };
+    "id": id,
+  };
 }
-

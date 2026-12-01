@@ -4,7 +4,7 @@ import 'package:livekit_manager/core/strings/app_color_manager.dart';
 import 'package:livekit_manager/core/strings/enum_manager.dart';
 import 'package:livekit_manager/core/util/shared_preferences.dart';
 
-import 'app/app_widget.dart';
+import 'package:livekit_manager/core/app/app_widget.dart';
 
 var primaryColor = AppColorManager.mainColor;
 var secondaryColor = AppColorManager.white;
@@ -356,7 +356,6 @@ ThemeData get currentTheme {
     case ThemeMode.light:
       return lightTheme;
   }
-
 }
 
 bool get isSystemDarkMode {

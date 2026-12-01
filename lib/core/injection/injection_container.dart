@@ -9,9 +9,9 @@ import 'package:livekit_manager/features/user/bloc/user_cubit/user_cubit.dart';
 import 'package:livekit_manager/features/user/bloc/users_cubit/users_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../features/mms/bloc/room_cubit/room_cubit.dart';
-import '../../features/mms/bloc/user_control_cubit/user_control_cubit.dart';
-import '../../features/room/bloc/user_control_cubit/user_control_cubit.dart';
+import 'package:livekit_manager/features/mms/bloc/room_cubit/room_cubit.dart';
+import 'package:livekit_manager/features/mms/bloc/user_control_cubit/user_control_cubit.dart';
+import 'package:livekit_manager/features/room/bloc/user_control_cubit/user_control_cubit.dart';
 
 final sl = GetIt.instance;
 

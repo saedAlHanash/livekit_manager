@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 
-import '../util/my_style.dart';
+import 'package:livekit_manager/core/util/my_style.dart';
 
 class PopupMenuItemModel {
   final dynamic label;
@@ -77,17 +77,18 @@ class DynamicPopupMenu extends StatelessWidget {
             }
 
             return PopupMenuItem<int>(
-                value: index,
-                enabled: isEnabled,
-                child: DefaultTextStyle(
-                  style: theme.textTheme.bodyMedium!.copyWith(
-                    color: isEnabled ? theme.textTheme.bodyMedium!.color : theme.disabledColor,
-                  ),
-                  child: Opacity(
-                    opacity: isEnabled ? 1 : 0.5,
-                    child: childWidget,
-                  ),
-                ));
+              value: index,
+              enabled: isEnabled,
+              child: DefaultTextStyle(
+                style: theme.textTheme.bodyMedium!.copyWith(
+                  color: isEnabled ? theme.textTheme.bodyMedium!.color : theme.disabledColor,
+                ),
+                child: Opacity(
+                  opacity: isEnabled ? 1 : 0.5,
+                  child: childWidget,
+                ),
+              ),
+            );
           },
         );
       },

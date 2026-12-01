@@ -9,7 +9,7 @@ import 'package:livekit_manager/features/user/data/request/create_user_request.d
 import 'package:livekit_manager/features/user/data/response/user_response.dart';
 import 'package:m_cubit/m_cubit.dart';
 
-import '../../../../core/error/error_manager.dart';
+import 'package:livekit_manager/core/error/error_manager.dart';
 
 part 'users_state.dart';
 

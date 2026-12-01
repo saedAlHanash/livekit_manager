@@ -6,17 +6,15 @@ import 'package:flutter/foundation.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:livekit_manager/core/error/error_manager.dart';
 import 'package:livekit_manager/core/extensions/extensions.dart';
-import 'package:livekit_manager/core/util/exts.dart';
 import 'package:m_cubit/abstraction.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../../../../core/api_manager/api_service.dart';
-import '../../../../core/app/app_widget.dart';
-import '../../../../core/strings/enum_manager.dart';
-import '../../../../generated/assets.dart';
-import '../../../../services/sounds_service.dart';
-import '../../../room/room_config.dart';
-import '../../data/request/setting_message.dart';
+import 'package:livekit_manager/core/api_manager/api_service.dart';
+import 'package:livekit_manager/core/strings/enum_manager.dart';
+import 'package:livekit_manager/generated/assets.dart';
+import 'package:livekit_manager/services/sounds_service.dart';
+import 'package:livekit_manager/features/room/room_config.dart';
+import 'package:livekit_manager/features/mms/data/request/setting_message.dart';
 
 part 'room_state.dart';
 
@@ -204,7 +202,9 @@ class MMSRoomCubit extends MCubit<MMSRoomInitial> {
         if (!hasCamera) {
           realEnableCamera = false;
         }
-        final hasMic = devices.any((d) => d.kind.toLowerCase().contains('audio') && d.kind.toLowerCase().contains('input'));
+        final hasMic = devices.any(
+          (d) => d.kind.toLowerCase().contains('audio') && d.kind.toLowerCase().contains('input'),
+        );
         if (!hasMic) {
           realEnableMic = false;
         }
@@ -256,14 +256,14 @@ class MMSRoomCubit extends MCubit<MMSRoomInitial> {
         );
       } catch (connectError) {
         loggerObject.e('Initial connect failed: $connectError. Retrying with fallback...');
-        
+
         Future<Room> recreateRoomAndListener() async {
           try {
             state.result.removeListener(_sortParticipants);
             await state.listener.dispose();
             await state.result.dispose();
           } catch (_) {}
-          
+
           final newRoom = Room(roomOptions: RoomConfig.instance.roomOptions);
           final newListener = newRoom.createListener();
           emit(state.copyWith(result: newRoom, listener: newListener));
@@ -317,10 +317,10 @@ class MMSRoomCubit extends MCubit<MMSRoomInitial> {
     }
   }
 
-  void disconnect() async {
-    final result = await ctx!.showDisconnectDialog();
+  /// Leaves the room. The UI asks for confirmation before calling this.
+  Future<void> disconnect() async {
     try {
-      if (result == true) await state.result.disconnect();
+      await state.result.disconnect();
     } catch (e) {
       loggerObject.e(e);
     }
@@ -337,6 +337,29 @@ class MMSRoomCubit extends MCubit<MMSRoomInitial> {
   }
 
   void raiseHand() {}
+
+  /// Replies to a "request permission" note and removes it from the list (same payload as before).
+  /// Granting the mic itself is a backend call: [MMSUserControlCubit.allowToSpeak].
+  void answerPermissionRequest(SettingMessage item, {required bool accepted}) {
+    state.result.localParticipant?.publishData(
+      utf8.encode(
+        jsonEncode(
+          SettingMessage(
+            id: item.id,
+            toUserType: LkUserType.user,
+            toIdentity: item.id,
+            action: MMSManagerActions.message,
+            metadata: {
+              'name': '',
+              'message': accepted ? 'Accept your permission request' : 'rejected your permission request',
+              'id': '',
+            },
+          ),
+        ),
+      ),
+    );
+    deleteFromCache(item.id);
+  }
 
   Future<void> addOrUpdateToCache(SettingMessage item) async {
     final listJson = await addOrUpdateDate([item]);

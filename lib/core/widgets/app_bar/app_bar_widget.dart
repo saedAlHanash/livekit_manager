@@ -1,12 +1,13 @@
 import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
+import 'package:image_multi_type/image_multi_type.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../strings/app_color_manager.dart';
-import '../../strings/enum_manager.dart';
-import '../../util/my_style.dart';
+import 'package:livekit_manager/core/strings/app_color_manager.dart';
+import 'package:livekit_manager/core/strings/enum_manager.dart';
+import 'package:livekit_manager/core/util/my_style.dart';
 
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   const AppBarWidget({
@@ -47,14 +48,16 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
 
         toolbarHeight: (zeroHeight ?? false) ? 0 : 70.0.h,
         // scrolledUnderElevation: 0,
-        title: title ??
+        title:
+            title ??
             DrawableText(
               text: titleText ?? '',
               size: 20.0.spMin,
               // color: isColorDark(color ?? AppColorManager.mainColor) ? Colors.white : null,
               fontFamily: FontManager.bold.name,
             ),
-        leading: leading ??
+        leading:
+            leading ??
             (context.canPop()
                 ? BackBtnWidget(
                     canPop: canPop,
@@ -76,12 +79,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
 }
 
 class BackBtnWidget extends StatelessWidget {
-  const BackBtnWidget({
-    super.key,
-    required this.appBarColor,
-    this.canPop = true,
-    this.onPopInvoked,
-  });
+  const BackBtnWidget({super.key, required this.appBarColor, this.canPop = true, this.onPopInvoked});
 
   final Color appBarColor;
   final bool canPop;
@@ -101,8 +99,8 @@ class BackBtnWidget extends StatelessWidget {
         if (!context.canPop()) return;
         context.pop();
       },
-      icon: Icon(
-        Icons.arrow_back_ios,
+      icon: ImageMultiType(
+        url: Icons.arrow_back_ios,
         color: isColorDark(appBarColor)
             ? Colors.white
             : Theme.of(context).appBarTheme.iconTheme?.color ?? AppColorManager.black,

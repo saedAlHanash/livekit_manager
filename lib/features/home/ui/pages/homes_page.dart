@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/widgets/app_bar/app_bar_widget.dart';
-import '../../../../core/widgets/refresh_widget/refresh_widget.dart';
-import '../../bloc/homes_cubit/homes_cubit.dart';
-import '../widget/item_home.dart';
+import 'package:livekit_manager/core/widgets/app_bar/app_bar_widget.dart';
+import 'package:livekit_manager/core/widgets/refresh_widget/refresh_widget.dart';
+import 'package:livekit_manager/features/home/bloc/homes_cubit/homes_cubit.dart';
+import 'package:livekit_manager/features/home/ui/widgets/item_home.dart';
 
 class HomesPage extends StatelessWidget {
   const HomesPage({super.key});

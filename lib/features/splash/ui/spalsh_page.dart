@@ -3,10 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 
-import '../../../core/app/app_widget.dart';
-import '../../../core/widgets/app_bar/app_bar_widget.dart';
-import '../../../generated/assets.dart';
-import '../../../router/go_router.dart';
+import 'package:livekit_manager/core/app/app_widget.dart';
+import 'package:livekit_manager/core/widgets/app_bar/app_bar_widget.dart';
+import 'package:livekit_manager/generated/assets.dart';
+import 'package:livekit_manager/router/go_router.dart';
 
 class SplashScreenPage extends StatefulWidget {
   const SplashScreenPage({super.key});

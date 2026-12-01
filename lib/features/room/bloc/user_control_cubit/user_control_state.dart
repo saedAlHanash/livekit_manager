@@ -8,7 +8,14 @@ class UserControlInitial extends AbstractState<String> {
     super.statuses,
     super.createUpdateRequest,
     super.id,
+    this.pendingIds = const {},
   });
+
+  /// Key used in [id] / [pendingIds] for room-wide actions (suspend all, choral mode...).
+  static const roomKey = '';
+
+  /// Identities (or [roomKey]) with a backend action still in flight.
+  final Set<String> pendingIds;
 
   LocalParticipant? get localParticipant => request;
 
@@ -19,6 +26,10 @@ class UserControlInitial extends AbstractState<String> {
   bool get cameraEnabled => localParticipant?.isCameraEnabled() == true;
 
   bool get screenShareEnabled => localParticipant?.isScreenShareEnabled() == true;
+
+  bool isPending(String identity) => pendingIds.contains(identity);
+
+  bool get isRoomActionPending => pendingIds.contains(roomKey);
 
   factory UserControlInitial.initial() {
     return UserControlInitial(
@@ -36,6 +47,7 @@ class UserControlInitial extends AbstractState<String> {
     ?createUpdateRequest,
     ?id,
     ?filterRequest,
+    pendingIds,
   ];
 
   UserControlInitial copyWith({
@@ -45,6 +57,7 @@ class UserControlInitial extends AbstractState<String> {
     dynamic id,
     LocalParticipant? request,
     UpdateParticipantRequest? updateRequest,
+    Set<String>? pendingIds,
   }) {
     return UserControlInitial(
       statuses: statuses ?? this.statuses,
@@ -53,6 +66,7 @@ class UserControlInitial extends AbstractState<String> {
       id: id ?? this.id,
       request: request ?? this.request,
       createUpdateRequest: updateRequest ?? createUpdateRequest,
+      pendingIds: pendingIds ?? this.pendingIds,
     );
   }
 }

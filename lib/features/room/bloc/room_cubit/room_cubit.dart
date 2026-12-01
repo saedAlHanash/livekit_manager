@@ -6,21 +6,19 @@ import 'package:flutter/material.dart';
 import 'package:livekit_client/livekit_client.dart';
 import 'package:livekit_manager/core/error/error_manager.dart';
 import 'package:livekit_manager/core/extensions/extensions.dart';
-import 'package:livekit_manager/core/util/exts.dart';
 import 'package:livekit_manager/features/room/data/request/student_metadata.dart';
 import 'package:livekit_manager/features/room/room_config.dart';
-import 'package:livekit_manager/router/go_router.dart';
 import 'package:livekit_manager/services/signal_r/bloc/signal_r_cubit/signal_r_cubit.dart';
 import 'package:m_cubit/abstraction.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import '../../../../core/api_manager/api_service.dart';
-import '../../../../core/app/app_widget.dart';
-import '../../../../core/strings/enum_manager.dart';
-import '../../../../generated/assets.dart';
-import '../../../../services/sounds_service.dart';
-import '../../../user/data/response/user_response.dart';
-import '../../data/request/setting_message.dart';
+import 'package:livekit_manager/core/api_manager/api_service.dart';
+import 'package:livekit_manager/core/api_manager/api_url.dart';
+import 'package:livekit_manager/core/strings/enum_manager.dart';
+import 'package:livekit_manager/generated/assets.dart';
+import 'package:livekit_manager/services/sounds_service.dart';
+import 'package:livekit_manager/features/user/data/response/user_response.dart';
+import 'package:livekit_manager/features/room/data/request/setting_message.dart';
 
 part 'room_state.dart';
 
@@ -58,22 +56,8 @@ class RoomCubit extends MCubit<RoomInitial> {
       // Room disconnection
       ..on<RoomDisconnectedEvent>((e) {
         loggerObject.e(e.reason?.name);
-        if (ctx != null) {
-          showDialog(
-            context: ctx!,
-            builder: (context) => AlertDialog(
-              title: const Text('Disconnected'),
-              content: Text('Reason: ${e.reason?.name ?? 'Unknown'}'),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('OK'),
-                ),
-              ],
-            ),
-          );
-        }
-        emit(state.copyWith(id: state.notifyIndex + 1));
+        // The reason is shown by the UI on the "session ended" screen (no dialog from the cubit).
+        emit(state.copyWith(id: state.notifyIndex + 1, disconnectReason: e.reason));
       })
       //re sort list users
       // 🔹🔹 أحداث عامة للمشاركين (Participant Events)
@@ -360,10 +344,10 @@ class RoomCubit extends MCubit<RoomInitial> {
     }
   }
 
-  void disconnect() async {
-    final result = await ctx!.showDisconnectDialog();
+  /// Leaves the room. The UI asks for confirmation before calling this.
+  Future<void> disconnect() async {
     try {
-      if (result == true) await state.result.disconnect();
+      await state.result.disconnect();
     } catch (e) {
       loggerObject.e(e);
     }
@@ -447,7 +431,7 @@ class RoomCubit extends MCubit<RoomInitial> {
 
   Future<void> startRecording() async {
     await APIService().callApi(
-      url: '/api/v1/Lesson/StartLessonRecording',
+      url: PostUrl.startLessonRecording,
       type: ApiType.post,
       additional: '',
       // hostName: serverUrl,

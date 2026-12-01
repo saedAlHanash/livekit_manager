@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:livekit_client/livekit_client.dart';
 
-import '../../generated/l10n.dart';
-import 'app_color_manager.dart';
+import 'package:livekit_manager/generated/l10n.dart';
+import 'package:livekit_manager/core/strings/app_color_manager.dart';
 
 enum ApiType { get, post, put, patch, delete }
 
@@ -22,8 +22,7 @@ enum Month {
   september,
   october,
   november,
-  december
-  ;
+  december;
 
   String get name {
     return switch (this) {
@@ -45,8 +44,7 @@ enum Month {
 
 enum MediaType {
   media,
-  screen
-  ;
+  screen;
 
   bool get isMedia => this == MediaType.media;
 
@@ -78,8 +76,7 @@ enum MMSManagerActions {
   requestPermission,
   requestToDisconnect,
   message,
-  changeScreen
-  ;
+  changeScreen;
 
   IconData get icon {
     return switch (this) {
@@ -99,7 +96,6 @@ enum ManagerActions {
   chosen,
   grantWhiteboard,
   revokeWhiteboard,
-
   ;
 
   IconData get icon {
@@ -118,8 +114,7 @@ enum ManagerActions {
 enum LkUserType {
   manager,
   sharer,
-  user
-  ;
+  user;
 
   bool get isManager => this == LkUserType.manager;
 
@@ -131,8 +126,7 @@ enum LkUserType {
 enum ParticipantPermissionType {
   speak,
   listen,
-  both
-  ;
+  both;
 
   Map<String, dynamic> revokePermissions(Participant participant) {
     final Map<String, dynamic> map = switch (this) {
@@ -215,8 +209,7 @@ enum UserType {
 enum SignalRStatus {
   connected,
   reconnecting,
-  notConnected
-  ;
+  notConnected;
 
   Color get getColor {
     switch (this) {
@@ -231,7 +224,6 @@ enum SignalRStatus {
 }
 
 enum SignalStudentStatus { nun, add, remove }
-
 
 enum PageType {
   manager,
@@ -283,6 +275,7 @@ enum SocketEvents {
 
   bool get isWhiteboardAction => this == whiteboardAction;
 }
+
 enum WhiteboardAction {
   drawPoint,
   finalizeStroke,
@@ -292,4 +285,5 @@ enum WhiteboardAction {
   grantWhiteboard,
   revokeWhiteboard,
 }
+
 enum MessageTypeEnum { string, bytes }

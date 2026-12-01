@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../app/app_widget.dart';
-import '../strings/app_color_manager.dart';
-import '../strings/enum_manager.dart';
+import 'package:livekit_manager/core/app/app_widget.dart';
+import 'package:livekit_manager/core/strings/app_color_manager.dart';
+import 'package:livekit_manager/core/strings/enum_manager.dart';
 
 class MyStyle {
   //region number style

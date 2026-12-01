@@ -3,10 +3,10 @@ import 'dart:math';
 import 'package:http/http.dart' as http;
 import 'package:m_cubit/command.dart';
 
-import '../../../generated/l10n.dart';
-import '../../strings/enum_manager.dart';
-import '../api_url.dart';
-import 'log_api.dart';
+import 'package:livekit_manager/generated/l10n.dart';
+import 'package:livekit_manager/core/strings/enum_manager.dart';
+import 'package:livekit_manager/core/api_manager/api_url.dart';
+import 'package:livekit_manager/core/api_manager/helpers_api/log_api.dart';
 
 const connectionTimeOut = Duration(seconds: 240);
 
@@ -95,19 +95,22 @@ Uri getUri({
   if (path != null) url = '$url/$path';
   Uri uri;
   if ((hostName ?? baseUrl) == liveUrl) {
-    uri =
-        (baseUrl == localUrl) ? Uri.http(hostName ?? baseUrl, url, query) : Uri.https(hostName ?? baseUrl, url, query);
+    uri = (baseUrl == localUrl)
+        ? Uri.http(hostName ?? baseUrl, url, query)
+        : Uri.https(hostName ?? baseUrl, url, query);
   } else {
-    uri =
-        (baseUrl == localUrl) ? Uri.http(hostName ?? baseUrl, url, query) : Uri.https(hostName ?? baseUrl, url, query);
+    uri = (baseUrl == localUrl)
+        ? Uri.http(hostName ?? baseUrl, url, query)
+        : Uri.https(hostName ?? baseUrl, url, query);
   }
 
   logRequest(
-      type: type,
-      url: url,
-      q: {}
-        ..addAll(query ?? {})
-        ..addAll(body ?? {}));
+    type: type,
+    url: url,
+    q: {}
+      ..addAll(query ?? {})
+      ..addAll(body ?? {}),
+  );
   return uri;
 }
 

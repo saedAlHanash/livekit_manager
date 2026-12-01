@@ -1,6 +1,6 @@
 import 'package:livekit_client/livekit_client.dart';
 
-import '../../../user/data/response/user_response.dart';
+import 'package:livekit_manager/features/user/data/response/user_response.dart';
 
 class RoomMember {
   const RoomMember({

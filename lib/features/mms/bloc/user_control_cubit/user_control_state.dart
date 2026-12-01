@@ -8,7 +8,14 @@ class MMSUserControlInitial extends AbstractState<String> {
     super.statuses,
     super.createUpdateRequest,
     super.id,
+    this.pendingIds = const {},
   });
+
+  /// Key used in [id] / [pendingIds] for room-wide actions (suspend all / resume all).
+  static const roomKey = '';
+
+  /// Identities (or [roomKey]) with a backend action still in flight.
+  final Set<String> pendingIds;
 
   Room? get room => request as Room?;
 
@@ -16,11 +23,9 @@ class MMSUserControlInitial extends AbstractState<String> {
 
   UpdateParticipantRequest get updateRequest => createUpdateRequest;
 
-  bool get micEnabled => localParticipant?.isMicrophoneEnabled() == true;
+  bool isPending(String identity) => pendingIds.contains(identity);
 
-  bool get cameraEnabled => localParticipant?.isCameraEnabled() == true;
-
-  bool get screenShareEnabled => localParticipant?.isScreenShareEnabled() == true;
+  bool get isRoomActionPending => pendingIds.contains(roomKey);
 
   factory MMSUserControlInitial.initial() {
     return MMSUserControlInitial(
@@ -38,6 +43,7 @@ class MMSUserControlInitial extends AbstractState<String> {
     ?createUpdateRequest,
     ?id,
     ?filterRequest,
+    pendingIds,
   ];
 
   MMSUserControlInitial copyWith({
@@ -47,6 +53,7 @@ class MMSUserControlInitial extends AbstractState<String> {
     dynamic id,
     Room? request,
     UpdateParticipantRequest? updateRequest,
+    Set<String>? pendingIds,
   }) {
     return MMSUserControlInitial(
       statuses: statuses ?? this.statuses,
@@ -55,6 +62,7 @@ class MMSUserControlInitial extends AbstractState<String> {
       id: id ?? this.id,
       request: request ?? this.request,
       createUpdateRequest: updateRequest ?? createUpdateRequest,
+      pendingIds: pendingIds ?? this.pendingIds,
     );
   }
 }

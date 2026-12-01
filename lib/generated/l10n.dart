@@ -54,10 +54,10 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Adaptive Grid`
+  /// `Adaptive grid`
   String get adaptiveGrid {
     return Intl.message(
-      'Adaptive Grid',
+      'Adaptive grid',
       name: 'adaptiveGrid',
       desc: '',
       args: [],
@@ -554,10 +554,10 @@ class S {
     return Intl.message('Speaker', name: 'speaker', desc: '', args: []);
   }
 
-  /// `Speaker Focus`
+  /// `Speaker focus`
   String get speakerFocus {
     return Intl.message(
-      'Speaker Focus',
+      'Speaker focus',
       name: 'speakerFocus',
       desc: '',
       args: [],
@@ -644,9 +644,9 @@ class S {
     );
   }
 
-  /// `View types`
+  /// `Layout`
   String get viewTypes {
-    return Intl.message('View types', name: 'viewTypes', desc: '', args: []);
+    return Intl.message('Layout', name: 'viewTypes', desc: '', args: []);
   }
 
   /// `Please wait for content broadcast`
@@ -677,6 +677,676 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Join`
+  String get join {
+    return Intl.message('Join', name: 'join', desc: '', args: []);
+  }
+
+  /// `Rejoin`
+  String get rejoin {
+    return Intl.message('Rejoin', name: 'rejoin', desc: '', args: []);
+  }
+
+  /// `Connection lost, reconnecting…`
+  String get reconnecting {
+    return Intl.message(
+      'Connection lost, reconnecting…',
+      name: 'reconnecting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Are you sure you want to disconnect?`
+  String get disconnectConfirmMessage {
+    return Intl.message(
+      'Are you sure you want to disconnect?',
+      name: 'disconnectConfirmMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No participants`
+  String get noParticipants {
+    return Intl.message(
+      'No participants',
+      name: 'noParticipants',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live session`
+  String get liveSession {
+    return Intl.message(
+      'Live session',
+      name: 'liveSession',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} participants`
+  String participantsCount(Object count) {
+    return Intl.message(
+      '$count participants',
+      name: 'participantsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Microphone on`
+  String get micOn {
+    return Intl.message('Microphone on', name: 'micOn', desc: '', args: []);
+  }
+
+  /// `Microphone off`
+  String get micOff {
+    return Intl.message('Microphone off', name: 'micOff', desc: '', args: []);
+  }
+
+  /// `Camera on`
+  String get cameraOn {
+    return Intl.message('Camera on', name: 'cameraOn', desc: '', args: []);
+  }
+
+  /// `Camera off`
+  String get cameraOff {
+    return Intl.message('Camera off', name: 'cameraOff', desc: '', args: []);
+  }
+
+  /// `Sharing screen`
+  String get sharingScreen {
+    return Intl.message(
+      'Sharing screen',
+      name: 'sharingScreen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Disconnect {name} from the session?`
+  String confirmKickMessage(Object name) {
+    return Intl.message(
+      'Disconnect $name from the session?',
+      name: 'confirmKickMessage',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Disconnect {name} and ban them from rejoining?`
+  String confirmBanMessage(Object name) {
+    return Intl.message(
+      'Disconnect $name and ban them from rejoining?',
+      name: 'confirmBanMessage',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Suspend all participants? They won't be able to speak or hear until resumed.`
+  String get confirmSuspendAllMessage {
+    return Intl.message(
+      'Suspend all participants? They won\'t be able to speak or hear until resumed.',
+      name: 'confirmSuspendAllMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Done`
+  String get actionDone {
+    return Intl.message('Done', name: 'actionDone', desc: '', args: []);
+  }
+
+  /// `Couldn't complete the action, try again`
+  String get actionFailed {
+    return Intl.message(
+      'Couldn\'t complete the action, try again',
+      name: 'actionFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Session management`
+  String get managerConsole {
+    return Intl.message(
+      'Session management',
+      name: 'managerConsole',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ready to join the session`
+  String get readyToJoin {
+    return Intl.message(
+      'Ready to join the session',
+      name: 'readyToJoin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connecting to the session…`
+  String get connectingNow {
+    return Intl.message(
+      'Connecting to the session…',
+      name: 'connectingNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't connect to the session. Try again, and if it keeps failing, reopen the session from the platform.`
+  String get connectFailed {
+    return Intl.message(
+      'Couldn\'t connect to the session. Try again, and if it keeps failing, reopen the session from the platform.',
+      name: 'connectFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Server: {host}`
+  String serverLabel(Object host) {
+    return Intl.message(
+      'Server: $host',
+      name: 'serverLabel',
+      desc: '',
+      args: [host],
+    );
+  }
+
+  /// `Speakers`
+  String get speakers {
+    return Intl.message('Speakers', name: 'speakers', desc: '', args: []);
+  }
+
+  /// `Allow to speak`
+  String get allowToSpeak {
+    return Intl.message(
+      'Allow to speak',
+      name: 'allowToSpeak',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Speech`
+  String get speech {
+    return Intl.message('Speech', name: 'speech', desc: '', args: []);
+  }
+
+  /// `Silence`
+  String get silence {
+    return Intl.message('Silence', name: 'silence', desc: '', args: []);
+  }
+
+  /// `Make main view`
+  String get makeMainView {
+    return Intl.message(
+      'Make main view',
+      name: 'makeMainView',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Suspend all`
+  String get suspendAll {
+    return Intl.message('Suspend all', name: 'suspendAll', desc: '', args: []);
+  }
+
+  /// `Resume all`
+  String get resumeAll {
+    return Intl.message('Resume all', name: 'resumeAll', desc: '', args: []);
+  }
+
+  /// `Group message`
+  String get groupMessage {
+    return Intl.message(
+      'Group message',
+      name: 'groupMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write a message to the group`
+  String get writeMessageToGroup {
+    return Intl.message(
+      'Write a message to the group',
+      name: 'writeMessageToGroup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Message`
+  String get message {
+    return Intl.message('Message', name: 'message', desc: '', args: []);
+  }
+
+  /// `Managers`
+  String get managers {
+    return Intl.message('Managers', name: 'managers', desc: '', args: []);
+  }
+
+  /// `Select a participant to show here`
+  String get selectParticipantToView {
+    return Intl.message(
+      'Select a participant to show here',
+      name: 'selectParticipantToView',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You left the session or the connection was lost`
+  String get sessionDisconnected {
+    return Intl.message(
+      'You left the session or the connection was lost',
+      name: 'sessionDisconnected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Requests`
+  String get requests {
+    return Intl.message('Requests', name: 'requests', desc: '', args: []);
+  }
+
+  /// `Session code`
+  String get sessionCode {
+    return Intl.message(
+      'Session code',
+      name: 'sessionCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the session code to join`
+  String get enterSessionCode {
+    return Intl.message(
+      'Enter the session code to join',
+      name: 'enterSessionCode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on microphone`
+  String get turnOnMic {
+    return Intl.message(
+      'Turn on microphone',
+      name: 'turnOnMic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn off microphone`
+  String get turnOffMic {
+    return Intl.message(
+      'Turn off microphone',
+      name: 'turnOffMic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on camera`
+  String get turnOnCamera {
+    return Intl.message(
+      'Turn on camera',
+      name: 'turnOnCamera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn off camera`
+  String get turnOffCamera {
+    return Intl.message(
+      'Turn off camera',
+      name: 'turnOffCamera',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share screen`
+  String get shareScreen {
+    return Intl.message(
+      'Share screen',
+      name: 'shareScreen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Screen sharing is not supported on mobile browsers`
+  String get screenShareNotSupported {
+    return Intl.message(
+      'Screen sharing is not supported on mobile browsers',
+      name: 'screenShareNotSupported',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Leave`
+  String get leave {
+    return Intl.message('Leave', name: 'leave', desc: '', args: []);
+  }
+
+  /// `Start choral mode`
+  String get startChoral {
+    return Intl.message(
+      'Start choral mode',
+      name: 'startChoral',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stop choral mode`
+  String get stopChoral {
+    return Intl.message(
+      'Stop choral mode',
+      name: 'stopChoral',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show notes`
+  String get showNotes {
+    return Intl.message('Show notes', name: 'showNotes', desc: '', args: []);
+  }
+
+  /// `Hide notes`
+  String get hideNotes {
+    return Intl.message('Hide notes', name: 'hideNotes', desc: '', args: []);
+  }
+
+  /// `Clear notes`
+  String get clearNotes {
+    return Intl.message('Clear notes', name: 'clearNotes', desc: '', args: []);
+  }
+
+  /// `No requests or messages yet`
+  String get noNotes {
+    return Intl.message(
+      'No requests or messages yet',
+      name: 'noNotes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dismiss`
+  String get dismiss {
+    return Intl.message('Dismiss', name: 'dismiss', desc: '', args: []);
+  }
+
+  /// `Delete`
+  String get delete {
+    return Intl.message('Delete', name: 'delete', desc: '', args: []);
+  }
+
+  /// `Choose to speak`
+  String get chooseToSpeak {
+    return Intl.message(
+      'Choose to speak',
+      name: 'chooseToSpeak',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Chosen to speak`
+  String get chosenToSpeak {
+    return Intl.message(
+      'Chosen to speak',
+      name: 'chosenToSpeak',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More actions`
+  String get moreActions {
+    return Intl.message(
+      'More actions',
+      name: 'moreActions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Listen to this student`
+  String get startListening {
+    return Intl.message(
+      'Listen to this student',
+      name: 'startListening',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stop listening to this student`
+  String get stopListening {
+    return Intl.message(
+      'Stop listening to this student',
+      name: 'stopListening',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You`
+  String get you {
+    return Intl.message('You', name: 'you', desc: '', args: []);
+  }
+
+  /// `Absent`
+  String get absent {
+    return Intl.message('Absent', name: 'absent', desc: '', args: []);
+  }
+
+  /// `{present}/{total} present`
+  String presentCount(Object present, Object total) {
+    return Intl.message(
+      '$present/$total present',
+      name: 'presentCount',
+      desc: '',
+      args: [present, total],
+    );
+  }
+
+  /// `Waiting for students to join`
+  String get waitingForStudents {
+    return Intl.message(
+      'Waiting for students to join',
+      name: 'waitingForStudents',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Paste the session token to join`
+  String get enterSessionToken {
+    return Intl.message(
+      'Paste the session token to join',
+      name: 'enterSessionToken',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Session token`
+  String get sessionToken {
+    return Intl.message(
+      'Session token',
+      name: 'sessionToken',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You were removed from the session`
+  String get reasonRemoved {
+    return Intl.message(
+      'You were removed from the session',
+      name: 'reasonRemoved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The session was closed`
+  String get reasonRoomClosed {
+    return Intl.message(
+      'The session was closed',
+      name: 'reasonRoomClosed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You joined the session from another window`
+  String get reasonDuplicate {
+    return Intl.message(
+      'You joined the session from another window',
+      name: 'reasonDuplicate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The connection was lost`
+  String get reasonConnectionLost {
+    return Intl.message(
+      'The connection was lost',
+      name: 'reasonConnectionLost',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pen`
+  String get pen {
+    return Intl.message('Pen', name: 'pen', desc: '', args: []);
+  }
+
+  /// `Eraser`
+  String get eraser {
+    return Intl.message('Eraser', name: 'eraser', desc: '', args: []);
+  }
+
+  /// `Move and zoom`
+  String get panAndZoom {
+    return Intl.message(
+      'Move and zoom',
+      name: 'panAndZoom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Zoom in`
+  String get zoomIn {
+    return Intl.message('Zoom in', name: 'zoomIn', desc: '', args: []);
+  }
+
+  /// `Zoom out`
+  String get zoomOut {
+    return Intl.message('Zoom out', name: 'zoomOut', desc: '', args: []);
+  }
+
+  /// `Reset view`
+  String get resetView {
+    return Intl.message('Reset view', name: 'resetView', desc: '', args: []);
+  }
+
+  /// `Thin`
+  String get thin {
+    return Intl.message('Thin', name: 'thin', desc: '', args: []);
+  }
+
+  /// `Medium`
+  String get medium {
+    return Intl.message('Medium', name: 'medium', desc: '', args: []);
+  }
+
+  /// `Thick`
+  String get thick {
+    return Intl.message('Thick', name: 'thick', desc: '', args: []);
+  }
+
+  /// `Add background`
+  String get addBackground {
+    return Intl.message(
+      'Add background',
+      name: 'addBackground',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear board`
+  String get clearBoard {
+    return Intl.message('Clear board', name: 'clearBoard', desc: '', args: []);
+  }
+
+  /// `Clear everything on the board for everyone?`
+  String get clearBoardConfirm {
+    return Intl.message(
+      'Clear everything on the board for everyone?',
+      name: 'clearBoardConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Board settings`
+  String get boardSettings {
+    return Intl.message(
+      'Board settings',
+      name: 'boardSettings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Point buffer size: {size}`
+  String bufferSize(Object size) {
+    return Intl.message(
+      'Point buffer size: $size',
+      name: 'bufferSize',
+      desc: '',
+      args: [size],
+    );
+  }
+
+  /// `Undo`
+  String get undo {
+    return Intl.message('Undo', name: 'undo', desc: '', args: []);
+  }
+
+  /// `View only`
+  String get viewOnly {
+    return Intl.message('View only', name: 'viewOnly', desc: '', args: []);
   }
 }
 

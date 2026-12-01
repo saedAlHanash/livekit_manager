@@ -7,9 +7,9 @@ import 'package:livekit_manager/core/api_manager/api_service.dart';
 import 'package:m_cubit/m_cubit.dart';
 import 'package:signalr_core_new/signalr_core_new.dart';
 
-import '../../../../core/extensions/extensions.dart';
-import '../../../../core/strings/enum_manager.dart';
-import '../../signal_message.dart';
+import 'package:livekit_manager/core/extensions/extensions.dart';
+import 'package:livekit_manager/core/strings/enum_manager.dart';
+import 'package:livekit_manager/services/signal_r/signal_message.dart';
 
 part 'signal_r_state.dart';
 

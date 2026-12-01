@@ -8,7 +8,7 @@ import 'package:livekit_manager/features/setting/data/request/create_setting_req
 import 'package:livekit_manager/features/setting/data/response/setting_response.dart';
 import 'package:m_cubit/m_cubit.dart';
 
-import '../../../../core/error/error_manager.dart';
+import 'package:livekit_manager/core/error/error_manager.dart';
 
 part 'settings_state.dart';
 

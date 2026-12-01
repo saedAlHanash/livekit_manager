@@ -16,16 +16,16 @@ import 'package:livekit_manager/core/strings/enum_manager.dart';
 import 'package:m_cubit/abstraction.dart';
 import 'package:m_cubit/util.dart';
 
-import '../../features/room/bloc/room_cubit/room_cubit.dart';
-import '../../features/room/data/request/room_meta.dart';
-import '../../features/room/data/response/room_member.dart';
-import '../../generated/assets.dart';
-import '../../generated/l10n.dart';
-import '../api_manager/api_service.dart';
-import '../api_manager/api_url.dart';
-import '../error/error_manager.dart';
-import '../util/pair_class.dart';
-import '../widgets/spinner_widget.dart';
+import 'package:livekit_manager/features/room/bloc/room_cubit/room_cubit.dart';
+import 'package:livekit_manager/features/room/data/request/room_meta.dart';
+import 'package:livekit_manager/features/room/data/response/room_member.dart';
+import 'package:livekit_manager/generated/assets.dart';
+import 'package:livekit_manager/generated/l10n.dart';
+import 'package:livekit_manager/core/api_manager/api_service.dart';
+import 'package:livekit_manager/core/api_manager/api_url.dart';
+import 'package:livekit_manager/core/error/error_manager.dart';
+import 'package:livekit_manager/core/util/pair_class.dart';
+import 'package:livekit_manager/core/widgets/spinner_widget.dart';
 
 extension SplitByLength on String {
   String get firstCharacter {
@@ -34,20 +34,22 @@ extension SplitByLength on String {
     }
     return this[0];
   }
-Map<String, dynamic> get toJson {
-  try {
-    if (startsWith('[')) {
-      final convertString = '{"items": $this}';
-      final json = jsonDecode(convertString);
-      return json;
+
+  Map<String, dynamic> get toJson {
+    try {
+      if (startsWith('[')) {
+        final convertString = '{"items": $this}';
+        final json = jsonDecode(convertString);
+        return json;
+      }
+      return jsonDecode(this);
+    } catch (e) {
+      loggerObject.e('Convert from String to json:/$this/ $e');
+      return jsonDecode('{}');
     }
-    return jsonDecode(this);
-  } catch (e) {
-    loggerObject.e('Convert from String to json:/$this/ $e');
-    return jsonDecode('{}');
   }
 }
-}
+
 extension StringHelper on String? {
   String get fixImageAvatar {
     if (isBlank || this == imagePath || this == Assets.imagesAvatar) {
@@ -250,8 +252,6 @@ extension FormatDuration on Duration {
 }
 
 extension ApiStatusCode on int {
-
-
   //
   // int get countDiv2 {
   //   final dr = this / 2; //double result
@@ -291,7 +291,6 @@ extension DateUtcHelper on DateTime {
     if (date == null) return false;
     return year == date.year && month == date.month && day == date.day;
   }
-
 
   DateTime initialFromDateTime({required DateTime date, required TimeOfDay time}) {
     return DateTime(date.year, date.month, date.day, time.hour, time.minute);

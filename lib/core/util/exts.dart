@@ -1,221 +1,77 @@
+import 'package:drawable_text/drawable_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_multi_type/image_multi_type.dart';
+import 'package:livekit_manager/core/strings/app_color_manager.dart';
+import 'package:livekit_manager/generated/l10n.dart';
 
 extension LKExampleExt on BuildContext {
-  //
-  Future<bool?> showPublishDialog() => showDialog<bool>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Publish'),
-          content: const Text('Would you like to publish your Camera & Mic ?'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('NO'),
+  /// Short floating feedback message (replaces the old blocking error dialogs).
+  void showFeedback(String text, {bool error = false, IconData? icon}) {
+    ScaffoldMessenger.of(this)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          behavior: .floating,
+          width: 360.0,
+          duration: const Duration(seconds: 3),
+          backgroundColor: error ? AppColorManager.red : AppColorManager.mainColor,
+          content: DrawableText(
+            text: text,
+            color: Colors.white,
+            drawablePadding: 8.0.w,
+            drawableStart: ImageMultiType(
+              url: icon ?? (error ? Icons.error_outline : Icons.check_circle_outline),
+              color: Colors.white,
+              width: 20.0.r,
+              height: 20.0.r,
             ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('YES'),
-            ),
-          ],
+          ),
         ),
       );
+  }
 
-  Future<bool?> showPlayAudioManuallyDialog() => showDialog<bool>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Play Audio'),
-          content: const Text(
-              'You need to manually activate audio PlayBack for iOS Safari !'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Ignore'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Play Audio'),
-            ),
-          ],
-        ),
-      );
-
-  Future<bool?> showUnPublishDialog() => showDialog<bool>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('UnPublish'),
-          content:
-              const Text('Would you like to un-publish your Camera & Mic ?'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('NO'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('YES'),
-            ),
-          ],
-        ),
-      );
-
-  Future<void> showErrorDialog(dynamic exception) => showDialog<void>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Error'),
-          content: Text(exception.toString()),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('OK'),
-            )
-          ],
-        ),
-      );
+  /// Confirmation for destructive actions. Returns true only when the user confirms.
+  Future<bool> showConfirmActionDialog({
+    required String title,
+    required String message,
+    required String confirmText,
+  }) async {
+    final result = await showDialog<bool>(
+      context: this,
+      builder: (ctx) => AlertDialog(
+        title: DrawableText(text: title, fontWeight: .bold),
+        content: DrawableText(text: message),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: DrawableText(text: S.of(ctx).cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: DrawableText(text: confirmText, color: AppColorManager.red),
+          ),
+        ],
+      ),
+    );
+    return result ?? false;
+  }
 
   Future<bool?> showDisconnectDialog() => showDialog<bool>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Disconnect'),
-          content: const Text('Are you sure to disconnect?'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Disconnect'),
-            ),
-          ],
+    context: this,
+    builder: (ctx) => AlertDialog(
+      title: DrawableText(text: S.of(ctx).disconnect, fontWeight: .bold),
+      content: DrawableText(text: S.of(ctx).disconnectConfirmMessage),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: DrawableText(text: S.of(ctx).cancel),
         ),
-      );
-
-  Future<bool?> showReconnectDialog() => showDialog<bool>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Reconnect'),
-          content: const Text('This will force a reconnection'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Reconnect'),
-            ),
-          ],
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, true),
+          child: DrawableText(text: S.of(ctx).disconnect, color: AppColorManager.red),
         ),
-      );
-
-  Future<void> showReconnectSuccessDialog() => showDialog<void>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Reconnect'),
-          content: const Text('Reconnection was successful.'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
-      );
-
-  Future<bool?> showSendDataDialog() => showDialog<bool>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Send data'),
-          content: const Text(
-              'This will send a sample data to all participants in the room'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Send'),
-            ),
-          ],
-        ),
-      );
-
-  Future<bool?> showDataReceivedDialog(String data) => showDialog<bool>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Received data'),
-          content: Text(data),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
-      );
-
-  Future<bool?> showRecordingStatusChangedDialog(bool isActiveRecording) =>
-      showDialog<bool>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Room recording reminder'),
-          content: Text(isActiveRecording
-              ? 'Room recording is active.'
-              : 'Room recording is stoped.'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
-      );
-
-  Future<bool?> showSubscribePermissionDialog() => showDialog<bool>(
-        context: this,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Allow subscription'),
-          content: const Text(
-              'Allow all participants to subscribe tracks published by local participant?'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('NO'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('YES'),
-            ),
-          ],
-        ),
-      );
-
-  Future<SimulateScenarioResult?> showSimulateScenarioDialog() =>
-      showDialog<SimulateScenarioResult>(
-        context: this,
-        builder: (ctx) => SimpleDialog(
-          title: const Text('Simulate Scenario'),
-          children: SimulateScenarioResult.values
-              .map((e) => SimpleDialogOption(
-                    child: Text(e.name),
-                    onPressed: () => Navigator.pop(ctx, e),
-                  ))
-              .toList(),
-        ),
-      );
-}
-
-enum SimulateScenarioResult {
-  signalReconnect,
-  fullReconnect,
-  speakerUpdate,
-  nodeFailure,
-  migration,
-  serverLeave,
-  switchCandidate,
-  e2eeKeyRatchet,
-  participantName,
-  participantMetadata,
-  clear,
+      ],
+    ),
+  );
 }

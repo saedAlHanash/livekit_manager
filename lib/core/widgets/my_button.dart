@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_multi_type/image_multi_type.dart';
 
-import '../strings/app_color_manager.dart';
+import 'package:livekit_manager/core/strings/app_color_manager.dart';
 
 class MyButton extends StatelessWidget {
   const MyButton({
@@ -80,7 +80,8 @@ class MyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final child = this.child ??
+    final child =
+        this.child ??
         DrawableText(
           text: text,
           color: Colors.white,
@@ -99,8 +100,8 @@ class MyButton extends StatelessWidget {
                   ),
                 )
               : icon == null
-                  ? null
-                  : ImageMultiType(url: icon, color: textColor ?? Colors.white, height: 24.0.r, width: 24.0.r),
+              ? null
+              : ImageMultiType(url: icon, color: textColor ?? Colors.white, height: 24.0.r, width: 24.0.r),
           matchParent: true,
           textAlign: TextAlign.center,
           drawableStart: iconStart == null ? null : ImageMultiType(url: iconStart, color: textColor ?? Colors.white),

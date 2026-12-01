@@ -1,4 +1,4 @@
-import '../response/home_response.dart';
+import 'package:livekit_manager/features/home/data/response/home_response.dart';
 
 class CreateHomeRequest {
   CreateHomeRequest({
@@ -20,7 +20,6 @@ class CreateHomeRequest {
   }
 
   Map<String, dynamic> toJson() => {
-        "id": id,
-      };
+    "id": id,
+  };
 }
-

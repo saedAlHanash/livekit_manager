@@ -1,0 +1,20 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:image_multi_type/image_multi_type.dart';
+
+class NoVideoWidget extends StatelessWidget {
+  //
+  const NoVideoWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    alignment: Alignment.center,
+    child: LayoutBuilder(
+      builder: (ctx, constraints) => ImageMultiType(
+        url: Icons.videocam_off_outlined,
+        width: math.min(constraints.maxHeight, constraints.maxWidth) * 0.3,
+      ),
+    ),
+  );
+}

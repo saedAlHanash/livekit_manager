@@ -40,9 +40,14 @@ class PostUrl {
 
   static const kick = 'Index/Kick';
 
+  static const updateParticipant = 'Index/UpdateParticipant';
+
   static const sendMessage = 'Index/SendData';
 
   static const updateRoomMeta = 'Index/UpdateRoomMetaData';
+
+  /// Full path: called with an empty `additional` on the platform backend.
+  static const startLessonRecording = '/api/v1/Lesson/StartLessonRecording';
 }
 
 class PutUrl {
@@ -80,7 +85,7 @@ const imsLkManageUrl = 'coretik-be.coretech-mena.com';
 
 String wevFreamServerUrl = '';
 String get baseUrl {
-    if (wevFreamServerUrl.isNotBlank) return wevFreamServerUrl;
+  if (wevFreamServerUrl.isNotBlank) return wevFreamServerUrl;
   // return localUrl;
   return liveUrl;
 }

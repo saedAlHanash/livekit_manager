@@ -18,6 +18,7 @@ class RoomInitial extends AbstractState<Room> {
     this.showChat = false,
     required this.expectedUsers,
     this.whiteboardAllowedUsers = const {},
+    this.disconnectReason,
   });
 
   final String url;
@@ -28,6 +29,10 @@ class RoomInitial extends AbstractState<Room> {
 
   int get notifyIndex => id ?? 0;
 
+  /// Cached notes the teacher acts on (raised hands and messages); other cached actions are not listed.
+  List<LkMessage> get visibleNotes =>
+      raiseHands.where((e) => e.action == ManagerActions.raiseHand || e.action == ManagerActions.message).toList();
+
   final EventsListener<RoomEvent> listener;
 
   final List<LkMessage> raiseHands;
@@ -37,6 +42,9 @@ class RoomInitial extends AbstractState<Room> {
   final bool showChat;
   final List<User> expectedUsers;
   final Set<String> whiteboardAllowedUsers;
+
+  /// Why the room was left (set by [RoomDisconnectedEvent]); shown on the "session ended" screen.
+  final DisconnectReason? disconnectReason;
 
   factory RoomInitial.initial() {
     final room = Room(roomOptions: RoomConfig.instance.roomOptions);
@@ -75,6 +83,7 @@ class RoomInitial extends AbstractState<Room> {
     showChat,
     expectedUsers,
     whiteboardAllowedUsers,
+    ?disconnectReason,
   ];
 
   RoomInitial copyWith({
@@ -94,6 +103,7 @@ class RoomInitial extends AbstractState<Room> {
     bool? showChat,
     List<User>? expectedUsers,
     Set<String>? whiteboardAllowedUsers,
+    DisconnectReason? disconnectReason,
   }) {
     return RoomInitial(
       statuses: statuses ?? this.statuses,
@@ -112,6 +122,7 @@ class RoomInitial extends AbstractState<Room> {
       showChat: showChat ?? this.showChat,
       expectedUsers: expectedUsers ?? this.expectedUsers,
       whiteboardAllowedUsers: whiteboardAllowedUsers ?? this.whiteboardAllowedUsers,
+      disconnectReason: disconnectReason ?? this.disconnectReason,
     );
   }
 }

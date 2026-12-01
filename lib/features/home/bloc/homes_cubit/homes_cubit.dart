@@ -8,7 +8,7 @@ import 'package:livekit_manager/features/home/data/request/create_home_request.d
 import 'package:livekit_manager/features/home/data/response/home_response.dart';
 import 'package:m_cubit/m_cubit.dart';
 
-import '../../../../core/error/error_manager.dart';
+import 'package:livekit_manager/core/error/error_manager.dart';
 
 part 'homes_state.dart';
 
